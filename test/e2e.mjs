@@ -223,7 +223,7 @@ assert.equal(await templateCount(), countBefore + 1);
 assert.doesNotMatch(await stored(), /"script"/, 'damaged field dropped');
 console.log('✓ export and import: round-trip works, damaged files are refused or cleaned');
 
-/* ---------- Keep answers already on the page (forms several people work on) ---------- */
+/* ---------- Keep existing answers: the default, for forms several people work on ---------- */
 await page.goto(`${base}/record/6006/demo.html`);
 // Someone else has already answered a few fields, differently from the template.
 await page.fill('#reason', 'Answered by a colleague');
@@ -232,9 +232,8 @@ await page.check('input[value=worse]');
 await page.check('input[name=consent]');
 await runBookmarklet();
 await panel().locator('select.grow').selectOption({ label: 'Routine visit' });
-const keepBox = panel().getByLabel('Keep answers already on the page');
-assert.equal(await keepBox.isChecked(), false, 'off by default');
-await keepBox.check();
+const keepBox = panel().getByLabel('Keep existing answers');
+assert.equal(await keepBox.isChecked(), true, 'on by default, even for templates saved before the setting existed');
 await btn('Fill').click();
 await panel().locator('.status', { hasText: 'Filled' }).waitFor();
 const shared = await readForm();
@@ -259,12 +258,7 @@ assert.equal(undone.reason, 'Answered by a colleague');
 assert.equal(undone.ptype, '1');
 assert.equal(undone.region, '');
 
-// The setting is saved with the template.
-await page.reload();
-await runBookmarklet();
-await panel().locator('select.grow').selectOption({ label: 'Routine visit' });
-assert.equal(await panel().getByLabel('Keep answers already on the page').isChecked(), true, 'setting remembered');
-console.log('✓ keep answers already on the page: answered fields kept, blank ones filled, setting remembered');
+console.log('✓ keep existing answers (default): answered fields kept, blank ones filled');
 
 // Keep mode never unticks a box someone ticked, even if the template has it unticked.
 await page.evaluate(() => {
@@ -281,6 +275,37 @@ await btn('Fill').click();
 await panel().locator('.status', { hasText: 'Filled' }).waitFor();
 assert.equal((await readForm()).consent, true, 'a ticked box is never unticked in keep mode');
 console.log('✓ keep mode never unticks a box');
+
+/* ---------- Overwrite: untick the box to replace answers already on the page ---------- */
+await page.reload();
+await page.fill('#reason', 'Answered by a colleague');
+await page.selectOption('#ptype', '1');
+await page.check('input[value=worse]');
+await page.check('input[name=consent]');
+await runBookmarklet();
+await panel().locator('select.grow').selectOption({ label: 'Routine visit' });
+const overwriteWarning = () => panel().locator('.overwrite-warn');
+assert.equal(await overwriteWarning().count(), 0, 'no warning while answers are kept');
+await panel().getByLabel('Keep existing answers').uncheck();
+assert.match(await status(), /Overwrite mode is on/);
+assert.match(await overwriteWarning().textContent(), /Overwrite is on\. Fill will replace answers colleagues have already entered/, 'warning shown when overwrite is switched on');
+await btn('Fill').click();
+await panel().locator('.status', { hasText: 'Filled' }).waitFor();
+const overwritten = await readForm();
+assert.notEqual(overwritten.reason, 'Answered by a colleague', 'text box replaced');
+assert.equal(overwritten.ptype, '2', 'dropdown replaced');
+assert.equal(overwritten.status, 'stable', 'radio choice replaced');
+assert.equal(overwritten.consent, false, 'overwrite mode does untick a box when the template says so');
+assert.doesNotMatch(await status(), /Kept/);
+// Overwrite is remembered for this template.
+await page.reload();
+await runBookmarklet();
+await panel().locator('select.grow').selectOption({ label: 'Routine visit' });
+assert.equal(await panel().getByLabel('Keep existing answers').isChecked(), false, 'overwrite choice remembered');
+assert.equal(await overwriteWarning().count(), 1, 'warning still shown after reopening');
+await panel().getByLabel('Keep existing answers').check();
+assert.equal(await overwriteWarning().count(), 0, 'warning goes away when answers are kept again');
+console.log('✓ overwrite: unticking the box replaces existing answers, and the choice is remembered');
 
 /* ---------- React controlled inputs ---------- */
 await page.goto(`${base}/react.html`);

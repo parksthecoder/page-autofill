@@ -1,11 +1,10 @@
-<p align="center"><img src="assets/logo.svg" width="112" alt="Page Autofill logo: a grinning smiley with little devil horns"></p>
+<div align="center">
 
-<h1 align="center">Page Autofill</h1>
+<img src="assets/banner.svg" width="100%" alt="Page Autofill: fill out a web form once, then fill it again in one click. A bookmarklet and Chrome/Edge extension for Windows and Mac. Everything stays in your browser, locally.">
 
-<p align="center"><b>Fill out a web form once. After that, fill it again in one click.</b><br>
-A bookmarklet and Chrome/Edge extension for Windows and Mac. Everything stays in your browser, locally.</p>
+<img src="docs/images/06-fill.png" width="100%" alt="Page Autofill filling a practice visit form: filled fields are outlined in green and the panel says 19 fields were filled">
 
-<p align="center"><img src="docs/images/06-fill.png" width="820" alt="Page Autofill filling a practice visit form: filled fields are outlined in green and the panel says 19 fields were filled"></p>
+</div>
 
 > [!WARNING]
 > **Use at your own risk.** This tool is provided as-is, with no guarantees of any kind. It can put the wrong value in a field, so always check a form before you submit it. You are responsible for how you use it, including following your workplace's rules and any privacy laws that apply to the data you enter. See [Disclaimer](#disclaimer) and [License](#license).
@@ -19,25 +18,34 @@ Some web forms ask the same questions every time, with dozens of dropdowns and c
 - **One-click fill** of text boxes, dropdowns, checkboxes, radio buttons and dates.
 - **Several templates per page**, such as "Routine" and "Follow-up".
 - **Undo**, if you picked the wrong one.
-- **Shared forms.** For forms several people fill in, it can fill only the fields nobody has answered yet, and leave colleagues' answers alone.
+- **Safe on shared forms.** By default it fills only the fields nobody has answered yet, and leaves colleagues' answers alone. You can switch a template to overwrite instead.
 - **Safe by default.** It never guesses: anything it can't match exactly is skipped and listed. Fields you untick are never saved.
 - **Private.** No server, no account, no tracking. It doesn't use the internet at all.
 - **Nothing to install** if you use the bookmarklet, and no admin rights needed.
 
-## Get started
+## Quick start
 
-### 👉 Install it: [parksthecoder.github.io/page-autofill](https://parksthecoder.github.io/page-autofill/)
+> [!TIP]
+> **This is the recommended way to install: the quickest and easiest setup.** Nothing to download or unzip, no admin rights needed, and it takes about a minute.
 
-Open that link in Chrome or Edge and drag the **😈 Autofill** button onto your bookmarks bar. Nothing to download.
+1. **Open the install page** in Chrome or Edge: 👉 **[parksthecoder.github.io/page-autofill](https://parksthecoder.github.io/page-autofill/)**
+2. **Show your bookmarks bar** (in Edge, the *favorites bar*): `Ctrl`+`Shift`+`B` on Windows, or `⌘`+`Shift`+`B` on Mac.
+3. **Drag the 😉 Autofill button** onto the bookmarks bar. Drag it, don't click it.
+4. **Practise** on the [practice form](https://parksthecoder.github.io/page-autofill/practice-form.html), a made-up form that sends nothing anywhere.
+5. **Use it.** On your form, click **😉 Autofill** → **+ Save page as template** → untick personal details → **Save**. Next time, click **😉 Autofill** → **Fill**.
+
+**Updating** is just as quick: when a new version comes out, open the install page again, drag the button onto the bar, and delete the old bookmark (right-click it → **Delete**). Your saved templates are kept.
 
 📖 **New here? Follow the [illustrated first-time user guide](docs/GUIDE.md).** It covers every step on Windows and Mac, with pictures.
 
-The short version:
+### Optional: install from a download
 
-1. **Download** (or skip this and use the link above). Click the green **Code** button, then **Download ZIP**, and unzip it. On Windows, right-click → **Extract All…**; on Mac, double-click.
-2. **Install.** Open the install page (the link above, or `dist/install.html`) in Chrome or Edge and drag the **😈 Autofill** button onto your bookmarks bar. Show the bar with `Ctrl`+`Shift`+`B` on Windows or `⌘`+`Shift`+`B` on Mac.
-3. **Practise.** Open `dist/practice-form.html`, a made-up form that sends nothing anywhere, and try it there first.
-4. **Use it.** On your form, click **😈 Autofill** → **+ Save page as template** → untick personal details → **Save**. Next time, click **😈 Autofill** → **Fill**.
+Use this instead of the Quick start if you'd rather keep your own copy, for example if the install page is blocked on your network. It installs exactly the same tool.
+
+1. **Download.** On this page, click the green **Code** button, then **Download ZIP**.
+2. **Unzip it.** On Windows, right-click the ZIP file → **Extract All…** → **Extract**. On Mac, double-click it.
+3. **Open `dist/install.html`** from the unzipped folder in Chrome or Edge, and drag the **😉 Autofill** button onto your bookmarks bar.
+4. **Practise** on `dist/practice-form.html`, then use it as in step 5 of the Quick start.
 
 ### Bookmarklet or extension?
 
@@ -56,7 +64,7 @@ The short version:
 - **Dependent dropdowns.** If picking one dropdown loads the choices for another, the fill waits a couple of seconds for them to appear.
 - **Fields with no label.** A field with no id, name or label can only be found by its position on the page. If the page has more or fewer fields of that kind than when you saved, those fields are skipped and listed rather than risk filling the wrong one.
 - **Update from page.** Takes every field's current value from the page and shows it for review. Ticked fields stay ticked and unticked fields stay unticked. New fields start ticked if they have a value. Nothing changes until you click **Save**.
-- **Shared forms.** Tick **Keep answers already on the page** to fill only fields nobody has answered yet. It's saved with the template. A dropdown on "Please select" (or similar) counts as unanswered, and checkboxes are only ever ticked, never unticked. Reload the page just before filling, so you see colleagues' latest answers. [More in the guide](docs/GUIDE.md#10-shared-forms-keep-other-peoples-answers).
+- **Shared forms.** **Keep existing answers** is on by default: a template fills only fields nobody has answered yet, and leaves answers already on the page alone. A dropdown on "Please select" (or similar) counts as unanswered, and checkboxes are only ever ticked, never unticked. To overwrite instead, untick the box for that template; the choice is saved with it, and a warning stays under the box while overwrite is on. Reload the page just before filling, so you see colleagues' latest answers. [More in the guide](docs/GUIDE.md#10-shared-forms-keep-other-peoples-answers).
 - **Back up** with **Export** now and then. With the bookmarklet, clearing a site's cookies and data also clears its templates. **Import** restores them.
 - **Bookmarklet and extension keep separate templates.** Use **Export** and **Import** to move them across.
 
@@ -117,76 +125,13 @@ Depending on where you are and what data you handle, rules like these may apply.
 - **Rich text editors.** Formatted text boxes, such as CKEditor or TinyMCE, aren't real form fields, so they aren't saved or filled. Plain text boxes work.
 - **Browsers.** Built and tested for Google Chrome and Microsoft Edge on Windows and Mac. Not for desktop apps or Citrix.
 
-## Development
+## For developers
 
-Node.js is only needed to build and test. Users don't need it: the bookmarklet and extension are plain JavaScript that runs in the browser. Everything below works the same on Windows, Mac and Linux.
+Page Autofill is written in TypeScript with no runtime dependencies, and tested automatically on Windows, Mac and Linux. Node.js is only needed to build and test it, not to use it.
 
-**Requirements:** [Node.js](https://nodejs.org) 20 or newer.
-
-```bash
-npm install
-npx playwright install chromium
-```
-
-| Command | What it does |
-|---|---|
-| `npm run build` | Type-checks, then builds `dist/`: the bookmarklet, extension, install page and practice form |
-| `npm test` | Builds, then runs end-to-end tests of the bookmarklet and the extension in Chromium |
-| `npm run screenshots` | Retakes the guide's screenshots in `docs/images/` |
-| `npm run icons` | Regenerates the extension icons from `assets/logo.svg` |
-
-> **Windows:** if PowerShell says running scripts is disabled when you run `npm`, use **Command Prompt**, or type `npm.cmd` instead of `npm`.
-
-**How it fits together.** `npm run build` bundles the TypeScript in `src/` into one file, `dist/autofill.js`. That file is the whole app. The bookmarklet runs it in the current tab; the extension injects the same file when you click its icon or press a shortcut.
-
-```
-src/                  TypeScript source, bundled by esbuild into dist/autofill.js
-  main.ts             Entry point: opens the panel, or fills right away for the extension's shortcut
-  panel.ts            The floating panel: buttons, edit view, messages (in a shadow DOM)
-  styles.ts           The panel's CSS
-  logo.ts             Draws the logo in the panel header
-  dom.ts              Finds form fields, including in same-site frames, and works out their labels
-  capture.ts          Reads the page's fields into a template; strips unticked values before saving
-  locate.ts           Finds the live field for a saved one: by id, name, label, then position
-  fill.ts             Fills fields so the page notices (React and Vue too), and undoes a fill
-  page.ts             Turns the web address into a page key, ignoring record IDs
-  storage.ts          Saves templates, and validates anything read from storage or import files
-  types.ts            The shapes of templates and fields
-extension/            The Chrome/Edge extension (Manifest V3): manifest, background worker, icons
-pages/                The install page template and the practice form
-assets/logo.svg       The logo
-scripts/              Icon and screenshot generators
-test/                 End-to-end tests (bookmarklet and extension) and their demo pages
-docs/                 The user guide and its screenshots
-build.mjs             Type-checks, bundles and writes dist/
-dist/                 Built output, committed so people can install without building
-```
-
-### Hosting the install page on GitHub Pages
-
-Coworkers can install from a link instead of downloading anything. The **Publish install page** workflow (`.github/workflows/pages.yml`) builds the install page and practice form and publishes them to GitHub Pages, but only if every test passes.
-
-**One-time setup** (after the repository is on GitHub):
-
-1. In the repository, go to **Settings → Pages**.
-2. Under **Build and deployment → Source**, choose **GitHub Actions**.
-3. Publish your first release (below). The install page then appears at `https://<your-username>.github.io/<repository-name>/`. Share that link.
-
-The hosted page runs nothing on anyone's computer by itself. It only hands out the bookmark, which then works entirely in the browser, as before.
-
-### Releasing a new version
-
-The version number lives in one place, `package.json`. The build stamps it into the panel (bottom-right), the install page and the extension.
-
-1. Set the new version, for example 1.1.0: `npm version 1.1.0 --no-git-tag-version`. This works the same on Windows and Mac.
-2. Run `npm test`. That also rebuilds `dist/` with the new number.
-3. Move the "Unreleased" notes in `CHANGELOG.md` under a heading for the new version.
-4. Commit and push.
-5. On GitHub, go to **Releases → Draft a new release**. Create the tag **`v1.1.0`** (it must match `package.json`), paste the changelog notes, and click **Publish release**.
-
-Publishing the release updates the hosted install page within a few minutes. Let coworkers know: they drag the button again to update, and their templates are kept.
-
-Tests run automatically on Windows, Mac and Linux for every push and pull request. See [CONTRIBUTING.md](CONTRIBUTING.md) to help out, [SECURITY.md](SECURITY.md) to report a security problem privately, and [CHANGELOG.md](CHANGELOG.md) for what's changed.
+- **[CONTRIBUTING.md](CONTRIBUTING.md):** setting up, how the project fits together, tests, and publishing releases.
+- **[SECURITY.md](SECURITY.md):** how to report a security problem privately, and how data is handled.
+- **[CHANGELOG.md](CHANGELOG.md):** what changed in each version.
 
 ## Disclaimer
 

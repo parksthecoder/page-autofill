@@ -1,7 +1,7 @@
 {
   "name": "page-autofill",
   "version": "1.0.0",
-  "private": true,
+  "private": false,
   "license": "MIT",
   "description": "Fill out a web form once, then fill it again in one click. A bookmarklet and Chrome/Edge extension that keeps everything in your browser.",
   "keywords": [

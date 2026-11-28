@@ -1,5 +1,5 @@
 # Publishes the install page to GitHub Pages, so people can install Page Autofill from a link.
-# Runs when you publish a GitHub Release (see "Releasing a new version" in the README),
+# Runs when you publish a GitHub Release (see "Releasing a new version" in CONTRIBUTING.md),
 # or by hand from the Actions tab. It only publishes if every test passes.
 name: Publish install page
 

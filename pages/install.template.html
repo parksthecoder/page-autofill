@@ -21,8 +21,9 @@
   textarea { width: 100%; height: 70px; font: 12px ui-monospace, monospace; background: var(--soft); color: var(--fg);
              border: 1px solid var(--line); border-radius: 6px; padding: 6px; box-sizing: border-box; }
   .card { border: 1px solid var(--line); border-radius: 10px; padding: 4px 20px; margin-top: 16px; }
-  .brand { display: flex; align-items: center; gap: 14px; }
-  .brand svg { width: 64px; height: 64px; flex: none; }
+  .brand { text-align: center; margin-bottom: 8px; }
+  .brand svg { width: 64px; height: 64px; display: block; margin: 0 auto 6px; }
+  .brand p { max-width: 520px; margin: 6px auto 0; }
   .warn { border-left: 4px solid #d29922; }
   .version { font-size: 15px; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; vertical-align: middle; }
 </style>
@@ -33,18 +34,18 @@
     %LOGO%
     <div>
       <h1>Page Autofill <span class="version">v%VERSION%</span></h1>
-      <p class="muted" style="margin:0">Fill out a web form once, then fill it again in one click. Works in Google Chrome and Microsoft Edge on Windows and Mac. Everything stays in your browser.</p>
+      <p class="muted">Fill out a web form once, then fill it again in one click. Works in Google Chrome and Microsoft Edge on Windows and Mac. Everything stays in your browser.</p>
     </div>
   </div>
 
   <div class="card">
     <h2>1. Add the bookmark</h2>
     <p>Show your bookmarks bar (in Edge, the <i>favorites bar</i>): press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> on Windows, or <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> on Mac. Then <b>drag this button onto it</b>:</p>
-    <a class="drag" href="%BOOKMARKLET%" onclick="alert('Drag this button to your bookmarks bar instead of clicking it.'); return false;">😈 Autofill</a>
-    <p class="muted">Bookmarks can't have their own picture, so the 😈 in its name stands in for the logo. You can rename it to anything you like.</p>
+    <a class="drag" href="%BOOKMARKLET%" onclick="alert('Drag this button to your bookmarks bar instead of clicking it.'); return false;">😉 Autofill</a>
+    <p class="muted">Bookmarks can't have their own picture, so the 😉 in its name stands in for the logo. You can rename it to anything you like.</p>
     <details>
       <summary class="muted">Can't drag? Add it by hand</summary>
-      <p>Click in the box below and copy all of it (<kbd>Ctrl</kbd>+<kbd>C</kbd> on Windows, <kbd>⌘</kbd>+<kbd>C</kbd> on Mac). In Chrome, right-click the bookmarks bar → <b>Add page…</b>; in Edge, add a new favorite from the favorites manager. Name it <code>😈 Autofill</code> and paste the code into the URL box.</p>
+      <p>Click in the box below and copy all of it (<kbd>Ctrl</kbd>+<kbd>C</kbd> on Windows, <kbd>⌘</kbd>+<kbd>C</kbd> on Mac). In Chrome, right-click the bookmarks bar → <b>Add page…</b>; in Edge, add a new favorite from the favorites manager. Name it <code>😉 Autofill</code> and paste the code into the URL box.</p>
       <textarea readonly onclick="this.select()">%BOOKMARKLET%</textarea>
     </details>
   </div>

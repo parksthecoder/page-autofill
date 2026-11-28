@@ -1,4 +1,8 @@
-# Page Autofill: first-time user guide
+<div align="center">
+
+<img src="../assets/banner-guide.svg" width="100%" alt="Page Autofill: first-time user guide">
+
+</div>
 
 This guide walks you through installing Page Autofill and every part of it, with pictures. It works on **Windows and Mac**, in **Google Chrome** and **Microsoft Edge**.
 
@@ -48,18 +52,18 @@ You don't need to install anything else, and you don't need admin rights.
 2. Show your bookmarks bar if it's hidden. In Edge it's called the *favorites bar*.
    - **Windows:** press `Ctrl` + `Shift` + `B`.
    - **Mac:** press `⌘ Cmd` + `Shift` + `B`.
-3. **Drag the blue 😈 Autofill button onto the bookmarks bar.** Don't click it; drag it.
+3. **Drag the blue 😉 Autofill button onto the bookmarks bar.** Don't click it; drag it.
 
 ![The install page, with the Autofill button to drag onto the bookmarks bar](images/01-install-page.png)
 
-Bookmarks can't have their own picture, so the 😈 in the name stands in for the logo. You can rename the bookmark to anything you like.
+Bookmarks can't have their own picture, so the 😉 in the name stands in for the logo. You can rename the bookmark to anything you like.
 
 <details>
 <summary><b>Can't drag it?</b> Add it by hand instead.</summary>
 
 1. On the install page, open **Can't drag? Add it by hand**, click inside the box of code and copy it all (`Ctrl` + `C` on Windows, `⌘ Cmd` + `C` on Mac).
 2. In Chrome, right-click the bookmarks bar and choose **Add page…**. In Edge, or if you don't see that option, open the bookmarks (favorites) manager from the browser's menu and add a new bookmark there.
-3. Name it `😈 Autofill` and paste the code into the **URL** box. Save it.
+3. Name it `😉 Autofill` and paste the code into the **URL** box. Save it.
 
 </details>
 
@@ -73,7 +77,7 @@ Open **`dist/practice-form.html`** the same way you opened the install page, or 
 
 ## 4. Save your first template
 
-Click the **😈 Autofill** bookmark. The Page Autofill panel opens in the top-right corner of the page. Click **+ Save page as template** and type a name, such as *Routine visit*.
+Click the **😉 Autofill** bookmark. The Page Autofill panel opens in the top-right corner of the page. Click **+ Save page as template** and type a name, such as *Routine visit*.
 
 ![The panel the first time it opens, with no templates yet](images/03-open-panel.png)
 
@@ -97,7 +101,7 @@ You can save several templates for the same page, such as *Routine visit* and *F
 
 ## 5. Fill a form
 
-Open the form, click the **😈 Autofill** bookmark, check the right template is chosen, then click **Fill**.
+Open the form, click the **😉 Autofill** bookmark, check the right template is chosen, then click **Fill**.
 
 - Filled fields flash **green**.
 - The message tells you how many fields were filled, and lists anything that couldn't be, and why.
@@ -159,17 +163,19 @@ The messages you might see:
 
 ## 10. Shared forms: keep other people's answers
 
-Some forms are worked on by several people, so when you open one, a colleague may already have answered part of it. Tick **Keep answers already on the page** under the template's name, and that template only fills the fields **nobody has answered yet**. Everything already answered is left alone.
+Some forms are worked on by several people, so when you open one, a colleague may already have answered part of it. That's why **Keep existing answers** is on by default: a template only fills the fields **nobody has answered yet**, and everything already answered is left alone.
 
-You only tick it once: the setting is saved with the template, so it fills this way every time, including with the extension's shortcut. Templates for forms only you use can leave it off.
-
-![Keep answers already on the page: a colleague's answers kept in amber, unanswered fields filled in green](images/11-keep-existing.png)
+![Keep existing answers: a colleague's answers kept in amber, unanswered fields filled in green](images/11-keep-existing.png)
 
 After a fill:
 
 - Fields that were filled from your template flash **green**.
 - Answers that were already there, and kept, flash **amber**.
 - The message says how many answers were kept.
+
+**Want to overwrite instead?** Untick **Keep existing answers** under the template's name. That template then fills every ticked field and replaces whatever is on the page, which suits forms only you work on. While overwrite is on, a warning stays under the box so it can't be forgotten. The choice is saved with the template, so you only change it once, and you can tick it again at any time. **Undo fill** works in both modes.
+
+![Overwrite switched on: a warning under the box says Fill will replace answers colleagues have already entered](images/12-overwrite-warning.png)
 
 **What counts as "already answered"?**
 
@@ -185,7 +191,7 @@ After a fill:
 
 ## 11. Back up, restore and delete
 
-![The Delete, Export and Import buttons](images/12-backup-and-delete.png)
+![The Delete, Export and Import buttons](images/13-backup-and-delete.png)
 
 - **Delete** removes the chosen template. It asks first.
 - **Export** saves all your templates for this website to a file. It's worth doing now and then: with the bookmark, clearing your browser's cookies and site data also clears your templates.
@@ -200,11 +206,11 @@ After a fill:
 - **Minimize** it with **–**, and bring it back with **▢**.
 - **Close** it with **×**, or click the bookmark again.
 
-![The panel minimized to its title bar](images/13-minimized.png)
+![The panel minimized to its title bar](images/14-minimized.png)
 
 If your computer is set to dark mode, the panel follows it:
 
-![The panel in dark mode](images/14-dark-mode.png)
+![The panel in dark mode](images/15-dark-mode.png)
 
 ## 13. Optional: the browser extension
 
@@ -227,9 +233,9 @@ Work computers often block extensions like this, so the bookmark is the main way
    - **Chrome:** click the puzzle-piece icon, then the pin next to Page Autofill.
    - **Edge:** click the Extensions icon, then the eye icon next to Page Autofill.
 
-![The Chrome extensions page with Developer mode on and Page Autofill installed](images/15-extension-installed.png)
+![The Chrome extensions page with Developer mode on and Page Autofill installed](images/16-extension-installed.png)
 
-Click the 😈 icon to open the panel. Everything else works exactly as in this guide.
+Click the Page Autofill icon (the winking smiley with a pen) to open the panel. Everything else works exactly as in this guide.
 
 **Good to know:**
 
@@ -242,7 +248,7 @@ Click the 😈 icon to open the panel. Everything else works exactly as in this 
 
 The version you have is shown at the bottom-right of the panel (for example **v1.0.0**). The install page shows the newest version at the top.
 
-**Bookmark:** if yours is older, open the install page and drag the **😈 Autofill** button onto your bookmarks bar again, then delete the old bookmark (right-click it → **Delete**). **Your saved templates are kept**, because they're stored in your browser, not in the bookmark.
+**Bookmark:** if yours is older, open the install page and drag the **😉 Autofill** button onto your bookmarks bar again, then delete the old bookmark (right-click it → **Delete**). **Your saved templates are kept**, because they're stored in your browser, not in the bookmark.
 
 **Extension:** download the new version, replace your old Page Autofill folder with the new one, then go to `chrome://extensions` (or `edge://extensions`) and click the **reload** arrow on Page Autofill's card. Your templates are kept.
 
@@ -258,7 +264,7 @@ These work with the extension. The bookmark has no shortcuts.
 
 To change the shortcuts, go to `chrome://extensions/shortcuts` in Chrome or `edge://extensions/shortcuts` in Edge. The Mac shows them as symbols (`⌥⇧A`):
 
-![The extension's keyboard shortcuts page](images/16-extension-shortcuts.png)
+![The extension's keyboard shortcuts page](images/17-extension-shortcuts.png)
 
 ## Troubleshooting
 

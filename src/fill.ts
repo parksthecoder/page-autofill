@@ -194,7 +194,7 @@ function isPlaceholder(o: HTMLOptionElement, index: number): boolean {
 }
 
 /**
- * Has someone already answered this field? Used by "Keep answers already on the page".
+ * Has someone already answered this field? Used by "Keep existing answers".
  * Unticked checkboxes count as unanswered, but keep mode never unticks a box (see fillFields).
  */
 export function hasAnswer(el: Fillable): boolean {

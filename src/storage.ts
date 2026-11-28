@@ -48,7 +48,7 @@ export function validTemplates(data: unknown): Template[] {
       fields: t.fields.map(validField).filter((f): f is FieldEntry => f !== null),
       created: time(t.created),
       lastUsed: time(t.lastUsed),
-      ...(t.keepExisting === true ? { keepExisting: true } : {}),
+      ...(typeof t.keepExisting === 'boolean' ? { keepExisting: t.keepExisting } : {}),
     });
   }
   return out;

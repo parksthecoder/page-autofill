@@ -15,7 +15,7 @@ First public release.
 - Waits for dropdowns whose choices load after another dropdown changes.
 - Works with React and Vue forms, same-site embedded frames, and sites with strict security policies.
 - **Undo fill** puts the page back as it was.
-- **Keep answers already on the page**, a per-template setting for forms several people work on: fills only unanswered fields, recognises "Please select"-style placeholders, never unticks a box, and outlines kept answers in amber.
+- **Keep existing answers**, on by default for every template: fills only unanswered fields, recognises "Please select"-style placeholders, never unticks a box, and outlines kept answers in amber. Untick it for a template to overwrite answers instead; a warning stays visible while overwrite is on.
 - Never fills a field it can't match safely, and explains every field it skipped.
 - Unticked fields' values are never saved. Nothing is saved until you click Save.
 - Edit, Update from page, Delete, Export and Import.

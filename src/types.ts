@@ -38,8 +38,10 @@ export interface Template {
   created: number;
   lastUsed: number;
   /**
-   * For forms several people work on: only fill fields nobody has answered yet,
-   * and leave answers already on the page alone.
+   * Only fill fields nobody has answered yet, and leave answers already on the page alone
+   * (safe for forms several people work on). On unless this is `false`: missing means on,
+   * so templates saved before this setting existed get the safe behaviour too.
+   * `false` means overwrite: fill every ticked field, replacing what's on the page.
    */
   keepExisting?: boolean;
 }

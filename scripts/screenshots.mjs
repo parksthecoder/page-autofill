@@ -176,7 +176,7 @@ await annotate(
   [
     { at: page.locator('#__page_autofill_host__ select.grow'), text: 'Pick a template. Your most recent one is chosen for you.', badge: 'left' },
     { at: btn('Fill'), text: 'Fill the page with it', badge: 'corner' },
-    { at: page.locator('#__page_autofill_host__ label.keep'), text: 'For shared forms: leave answers already on the page alone', badge: 'left' },
+    { at: page.locator('#__page_autofill_host__ label.keep'), text: "On by default: colleagues' answers are left alone. Untick to overwrite.", badge: 'left' },
     { at: btn('Edit').locator('..'), text: 'Edit the template, update it from the page, or delete it', badge: 'left' },
     { at: btn('+ Save page as template'), text: 'Save another template, e.g. "Follow-up"', badge: 'left' },
   ],
@@ -269,12 +269,12 @@ await page.selectOption('#visit-type', 'follow-up');
 await page.selectOption('#provider', 'p1');
 for (const [i, v] of [[0, '3'], [1, '2'], [4, '4']]) await page.selectOption(`select[name=assess_${i}]`, v);
 await runBookmarklet();
-await page.locator('#__page_autofill_host__').getByLabel('Keep answers already on the page').check();
+// Keep existing answers is on by default, so there's nothing to tick.
 await btn('Fill').click();
 await page.locator('#__page_autofill_host__ .status', { hasText: 'Filled' }).waitFor();
 await annotate(
   [
-    { at: page.locator('#__page_autofill_host__ label.keep'), text: 'Tick this once for a shared form. It is saved with the template.' },
+    { at: page.locator('#__page_autofill_host__ label.keep'), text: 'On by default. Untick it for a template to overwrite answers instead.' },
     { at: page.locator('#visit-type'), text: "A colleague's answer: kept, outlined in amber" },
     { at: page.locator('#region'), text: 'Unanswered: filled from your template, outlined in green' },
     { at: page.locator('#__page_autofill_host__ .status'), text: 'How many answers were kept' },
@@ -283,9 +283,21 @@ await annotate(
   { x: 905, y: 420, width: 355 },
 );
 await shot('11-keep-existing');
-// Back to normal for the next shots.
-await page.locator('#__page_autofill_host__').getByLabel('Keep answers already on the page').uncheck();
 await clearFlash();
+
+/* ------------------------------------------- 12. overwrite, with warning */
+await page.locator('#__page_autofill_host__').getByLabel('Keep existing answers').uncheck();
+await annotate(
+  [
+    { at: page.locator('#__page_autofill_host__ label.keep'), text: 'Untick to overwrite instead', badge: 'left' },
+    { at: page.locator('#__page_autofill_host__ .overwrite-warn'), text: 'A warning stays here for as long as overwrite is on', badge: 'left' },
+  ],
+  page,
+  { x: 536, y: 90, width: 320 },
+);
+await shot('12-overwrite-warning', await panelClip(24, 360));
+// Back to the default for the next shots.
+await page.locator('#__page_autofill_host__').getByLabel('Keep existing answers').check();
 
 /* --------------------------------------------------- 12. export/import */
 await page.goto(`${base}/practice-form.html`);
@@ -300,19 +312,19 @@ await annotate(
   page,
   { x: 540, y: 90, width: 330 },
 );
-await shot('12-backup-and-delete', await panelClip(24, 360));
+await shot('13-backup-and-delete', await panelClip(24, 360));
 
 /* -------------------------------------------------------- 12. minimize */
 await page.locator('#__page_autofill_host__').getByRole('button', { name: 'Minimize' }).click();
 await annotate([{ at: panel(), text: 'Minimized. Click ▢ to expand it, or drag the title bar to move it.', side: 'below' }]);
-await shot('13-minimized', { x: 760, y: 0, width: 520, height: 150 });
+await shot('14-minimized', { x: 760, y: 0, width: 520, height: 150 });
 
 /* ------------------------------------------------------- 13. dark mode */
 await page.emulateMedia({ colorScheme: 'dark' });
 await page.locator('#__page_autofill_host__').getByRole('button', { name: 'Expand' }).click();
 await btn('Fill').click();
 await page.locator('#__page_autofill_host__ .status', { hasText: 'Filled' }).waitFor();
-await shot('14-dark-mode', await panelClip(16));
+await shot('15-dark-mode', await panelClip(16));
 await page.emulateMedia({ colorScheme: 'light' });
 await browser.close();
 
@@ -340,16 +352,16 @@ await annotate(
   extPage,
   { x: 24, y: 330, width: 400 },
 );
-await extPage.screenshot({ path: `${OUT}/15-extension-installed.png` });
-console.log(`${OUT}/15-extension-installed.png`);
+await extPage.screenshot({ path: `${OUT}/16-extension-installed.png` });
+console.log(`${OUT}/16-extension-installed.png`);
 
 await extPage.goto('chrome://extensions/shortcuts');
 await extPage.getByText('Fill this page with its most recently used template').waitFor();
 await extPage.evaluate(() => document.activeElement?.blur());
 await extPage.mouse.click(5, 300);
 await extPage.waitForTimeout(400);
-await extPage.screenshot({ path: `${OUT}/16-extension-shortcuts.png`, clip: { x: 0, y: 0, width: 1100, height: 330 } });
-console.log(`${OUT}/16-extension-shortcuts.png`);
+await extPage.screenshot({ path: `${OUT}/17-extension-shortcuts.png`, clip: { x: 0, y: 0, width: 1100, height: 330 } });
+console.log(`${OUT}/17-extension-shortcuts.png`);
 await ext.close();
 rmSync(temp, { recursive: true, force: true });
 server.close();

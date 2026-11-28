@@ -9,6 +9,9 @@ import { CSS } from './styles';
 import { VERSION } from './version';
 import type { FieldEntry, Restore, Template } from './types';
 
+/** Keeping answers already on the page is the default; only an explicit `false` overwrites. */
+const keepsAnswers = (t: Template) => t.keepExisting !== false;
+
 export const HOST_ID = '__page_autofill_host__';
 
 type Kid = Node | string | null | undefined | false;
@@ -101,7 +104,7 @@ export function createApp(): App {
   async function doFill(t: Template) {
     lastFill = null;
     setStatus('Filling…');
-    const rep = await fillFields(t.fields, { keepExisting: t.keepExisting });
+    const rep = await fillFields(t.fields, { keepExisting: keepsAnswers(t) });
     t.lastUsed = Date.now();
     if (rep.undo.length) lastFill = { name: t.name, undo: rep.undo };
     await persist();
@@ -272,14 +275,15 @@ export function createApp(): App {
         const keep = h('input', {
           type: 'checkbox',
           id: 'pa-keep',
-          checked: !!t.keepExisting,
+          checked: keepsAnswers(t),
           onchange: async () => {
             t.keepExisting = keep.checked;
             await persist();
             setStatus(
               keep.checked
                 ? `“${t.name}” will only fill fields nobody has answered yet, and leave answers already on the page alone.`
-                : `“${t.name}” will fill every ticked field, replacing what's on the page.`,
+                : `Overwrite mode is on for “${t.name}”.`,
+              keep.checked ? 'ok' : 'warn',
             );
           },
         });
@@ -289,12 +293,22 @@ export function createApp(): App {
             {
               class: 'row small keep',
               htmlFor: 'pa-keep',
-              title: 'For forms several people work on. Fields that already have an answer are left alone, and checkboxes are only ever ticked, never unticked.',
+              title: 'On by default. Fields that already have an answer are left alone, and checkboxes are only ever ticked, never unticked. Untick to overwrite: fill every ticked field, replacing what is on the page.',
             },
             keep,
-            'Keep answers already on the page',
+            h('span', {}, 'Keep existing answers ', h('span', { class: 'muted' }, '(default, for shared forms)')),
           ),
         );
+        // Stays visible for as long as overwrite is on, right where it was switched on.
+        if (!keepsAnswers(t))
+          body.append(
+            h(
+              'div',
+              { class: 'overwrite-warn', role: 'alert' },
+              h('b', {}, '⚠ Overwrite is on. '),
+              "Fill will replace answers colleagues have already entered on this page. Tick the box above to keep them.",
+            ),
+          );
       }
       if (t)
         body.append(
