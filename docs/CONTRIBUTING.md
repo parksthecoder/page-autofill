@@ -39,31 +39,33 @@ npx playwright install chromium
 ```
 src/                  TypeScript source, bundled by esbuild into dist/autofill.js
   main.ts             Entry point: opens the panel, or fills right away for the extension's shortcut
-  panel.ts            The floating panel: buttons, edit view, messages (in a shadow DOM)
-  styles.ts           The panel's CSS
-  logo.ts             Draws the logo in the panel header
+  types.ts            The shapes of templates and fields, shared by everything
   version.ts          The version number, from package.json
-  dom.ts              Finds form fields, including in same-site frames, and works out their labels
-  capture.ts          Reads the page's fields into a template; strips unticked values before saving
-  locate.ts           Finds the live field for a saved one: by id, name, label, then position
-  fill.ts             Fills fields so the page notices (React and Vue too), keeps existing answers, and undoes a fill
-  page.ts             Turns the web address into a page key, ignoring record IDs
-  storage.ts          Saves templates, and validates anything read from storage or import files
-  types.ts            The shapes of templates and fields
+  core/               How fields are found, saved and filled. No user interface in here.
+    dom.ts            Finds form fields, including in same-site frames, and works out their labels
+    capture.ts        Reads the page's fields into a template; strips unticked values before saving
+    locate.ts         Finds the live field for a saved one: by id, name, label, then position
+    fill.ts           Fills fields so the page notices (React and Vue too), keeps existing answers, and undoes a fill
+    page.ts           Turns the web address into a page key, ignoring record IDs
+    storage.ts        Saves templates, and validates anything read from storage or import files
+  ui/                 The floating panel people see
+    panel.ts          Buttons, edit view and messages (in a shadow DOM, so pages can't restyle it)
+    styles.ts         The panel's CSS
+    logo.ts           Draws the logo in the panel header
 extension/            The Chrome/Edge extension (Manifest V3): manifest, background worker, icons
 pages/                The install page template and the practice form
-assets/               The logo (logo.svg), the header banners made from it, and the previous logo
-scripts/              Icon, banner and screenshot generators
+assets/               The logo (logo.svg) and the header banners made from it
+scripts/              build.mjs (type-checks, bundles and writes dist/, and _site/ for the hosted install page),
+                      plus the icon, banner and screenshot generators
 test/                 End-to-end tests (bookmarklet and extension) and their demo pages
-docs/                 The user guide, its screenshots, and the list of limitations
+docs/                 The user guide, limitations, this contributing guide, the security policy, and screenshots
 .github/workflows/    Tests on Windows, Mac and Linux (test.yml); publishing the install page (pages.yml)
-build.mjs             Type-checks, bundles and writes dist/ (and _site/ for the hosted install page)
 dist/                 Built output, committed so people can install without building
 ```
 
 ## Making a change
 
-1. Make your change in `src/` (or `extension/`, `pages/`).
+1. Make your change in `src/core/` (field logic) or `src/ui/` (the panel), or in `extension/` or `pages/`.
 2. Add or update a test in `test/` for what you changed.
 3. Run `npm test`.
 4. **Commit the rebuilt `dist/` folder too.** People install straight from it without building, and CI fails if it doesn't match the source.

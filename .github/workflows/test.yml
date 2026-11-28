@@ -27,7 +27,7 @@ jobs:
       - name: Build and test (bookmarklet and extension)
         run: npm test
       - name: Check the hosted install page builds
-        run: node build.mjs --site
+        run: node scripts/build.mjs --site
       - name: Check the committed dist/ matches the source
         shell: bash
         run: |

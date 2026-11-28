@@ -3,10 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "license": "MIT",
-  "description": "Fill out a web form once, then fill it again in one click. A bookmarklet and Chrome/Edge extension that keeps everything in your browser.",
+  "description": "Fill out a web form once, then fill it again in one click. A bookmarklet(recommended) and Chrome/Edge extension that keeps everything in your browser.",
   "keywords": [
     "autofill",
-    "form",
+    "forms",
     "bookmarklet",
     "chrome-extension",
     "edge-extension",
@@ -27,11 +27,11 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "node build.mjs",
+    "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "node build.mjs && node test/e2e.mjs && node test/extension.mjs",
+    "test": "node scripts/build.mjs && node test/e2e.mjs && node test/extension.mjs",
     "icons": "node scripts/make-icons.mjs",
-    "screenshots": "node build.mjs && node scripts/screenshots.mjs"
+    "screenshots": "node scripts/build.mjs && node scripts/screenshots.mjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

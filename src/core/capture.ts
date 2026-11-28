@@ -1,6 +1,6 @@
 /** Snapshotting the fields on the page into a template, and what is kept when it's saved. */
 import { allDocs, clean, fillables, labelOf, tagOf, typeOf, type Fillable } from './dom';
-import type { FieldEntry, FieldLocator } from './types';
+import type { FieldEntry, FieldLocator } from '../types';
 
 /* -------------------------------------------------------------------- capture */
 

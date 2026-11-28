@@ -1,9 +1,13 @@
 import { build } from 'esbuild';
 import { execSync } from 'node:child_process';
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
-// `node build.mjs` builds dist/. `node build.mjs --site` also builds _site/, the hosted install page
-// (GitHub Pages; see .github/workflows/pages.yml).
+// `npm run build` (node scripts/build.mjs) builds dist/. With --site it also builds _site/, the
+// hosted install page (GitHub Pages; see .github/workflows/pages.yml).
+
+// Work from the project folder, wherever this is run from (Windows and Mac alike).
+process.chdir(fileURLToPath(new URL('..', import.meta.url)));
 const SITE = process.argv.includes('--site');
 
 // The one place the version number lives. The panel, install page and extension all take it from here.
@@ -37,6 +41,7 @@ rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist/extension', { recursive: true });
 
 await build({
+  absWorkingDir: process.cwd(), // esbuild otherwise uses the folder it was started from
   entryPoints: ['src/main.ts'],
   bundle: true,
   minify: true,

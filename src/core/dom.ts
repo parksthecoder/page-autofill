@@ -1,5 +1,5 @@
 /** Finding the form fields on a page (and in same-origin iframes), and their labels. */
-import type { FieldEntry, FieldTag } from './types';
+import type { FieldEntry, FieldTag } from '../types';
 
 export type Fillable = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 

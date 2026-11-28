@@ -1,13 +1,13 @@
-import { capturePage, hasUntickedValues, stripUnticked } from './capture';
-import { clean, displayName } from './dom';
-import { fillFields, flash, undoFill } from './fill';
-import { locate } from './locate';
+import { capturePage, hasUntickedValues, stripUnticked } from '../core/capture';
+import { clean, displayName } from '../core/dom';
+import { fillFields, flash, undoFill } from '../core/fill';
+import { locate } from '../core/locate';
 import { logoElement } from './logo';
-import { pageKey } from './page';
-import { storage, validTemplates } from './storage';
+import { pageKey } from '../core/page';
+import { storage, validTemplates } from '../core/storage';
 import { CSS } from './styles';
-import { VERSION } from './version';
-import type { FieldEntry, Restore, Template } from './types';
+import { VERSION } from '../version';
+import type { FieldEntry, Restore, Template } from '../types';
 
 /** Keeping answers already on the page is the default; only an explicit `false` overwrites. */
 const keepsAnswers = (t: Template) => t.keepExisting !== false;

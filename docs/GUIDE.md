@@ -52,24 +52,25 @@ You don't need to install anything else, and you don't need admin rights.
 2. Show your bookmarks bar if it's hidden. In Edge it's called the *favorites bar*.
    - **Windows:** press `Ctrl` + `Shift` + `B`.
    - **Mac:** press `⌘ Cmd` + `Shift` + `B`.
-3. **Drag the blue 😉 Autofill button onto the bookmarks bar.** Don't click it; drag it.
+3. **Drag the blue 😉✍️ Autofill button onto the bookmarks bar.** Don't click it; drag it.
 
 ![The install page, with the Autofill button to drag onto the bookmarks bar](images/01-install-page.png)
 
-Bookmarks can't have their own picture, so the 😉 in the name stands in for the logo. You can rename the bookmark to anything you like.
+Bookmarks can't have their own picture, so the 😉✍️ in the name stands in for the logo. You can rename the bookmark to anything you like.
 
 <details>
 <summary><b>Can't drag it?</b> Add it by hand instead.</summary>
 
 1. On the install page, open **Can't drag? Add it by hand**, click inside the box of code and copy it all (`Ctrl` + `C` on Windows, `⌘ Cmd` + `C` on Mac).
 2. In Chrome, right-click the bookmarks bar and choose **Add page…**. In Edge, or if you don't see that option, open the bookmarks (favorites) manager from the browser's menu and add a new bookmark there.
-3. Name it `😉 Autofill` and paste the code into the **URL** box. Save it.
+3. Name it `😉✍️ Autofill` and paste the code into the **URL** box. Save it.
 
 </details>
 
 ## 3. Practise on the practice form
 
-Before using Page Autofill on a real system, try it on the practice form. It's a made-up visit form that sends nothing anywhere.
+> [!TIP]
+> **🧪 Start here if you're new.** The practice form is a made-up visit form, with lots of dropdowns like a real one, that sends nothing anywhere. Try every button on it before using Page Autofill on a real system.
 
 Open **`dist/practice-form.html`** the same way you opened the install page, or click the **practice form** link on the install page. Fill it in by hand with pretend details, the way you would on a real visit:
 
@@ -77,7 +78,7 @@ Open **`dist/practice-form.html`** the same way you opened the install page, or 
 
 ## 4. Save your first template
 
-Click the **😉 Autofill** bookmark. The Page Autofill panel opens in the top-right corner of the page. Click **+ Save page as template** and type a name, such as *Routine visit*.
+Click the **😉✍️ Autofill** bookmark. The Page Autofill panel opens in the top-right corner of the page. Click **+ Save page as template** and type a name, such as *Routine visit*.
 
 ![The panel the first time it opens, with no templates yet](images/03-open-panel.png)
 
@@ -101,7 +102,7 @@ You can save several templates for the same page, such as *Routine visit* and *F
 
 ## 5. Fill a form
 
-Open the form, click the **😉 Autofill** bookmark, check the right template is chosen, then click **Fill**.
+Open the form, click the **😉✍️ Autofill** bookmark, check the right template is chosen, then click **Fill**.
 
 - Filled fields flash **green**.
 - The message tells you how many fields were filled, and lists anything that couldn't be, and why.
@@ -248,7 +249,7 @@ Click the Page Autofill icon (the winking smiley with a pen) to open the panel. 
 
 The version you have is shown at the bottom-right of the panel (for example **v1.0.0**). The install page shows the newest version at the top.
 
-**Bookmark:** if yours is older, open the install page and drag the **😉 Autofill** button onto your bookmarks bar again, then delete the old bookmark (right-click it → **Delete**). **Your saved templates are kept**, because they're stored in your browser, not in the bookmark.
+**Bookmark:** if yours is older, open the install page and drag the **😉✍️ Autofill** button onto your bookmarks bar again, then delete the old bookmark (right-click it → **Delete**). **Your saved templates are kept**, because they're stored in your browser, not in the bookmark.
 
 **Extension:** download the new version, replace your old Page Autofill folder with the new one, then go to `chrome://extensions` (or `edge://extensions`) and click the **reload** arrow on Page Autofill's card. Your templates are kept.
 

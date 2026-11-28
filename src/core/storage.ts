@@ -1,4 +1,4 @@
-import type { FieldEntry, FieldLocator, Template } from './types';
+import type { FieldEntry, FieldLocator, Template } from '../types';
 
 const KEY = '__page_autofill_v1__';
 

@@ -1,5 +1,5 @@
 # Publishes the install page to GitHub Pages, so people can install Page Autofill from a link.
-# Runs when you publish a GitHub Release (see "Releasing a new version" in CONTRIBUTING.md),
+# Runs when you publish a GitHub Release (see "Releasing a new version" in docs/CONTRIBUTING.md),
 # or by hand from the Actions tab. It only publishes if every test passes.
 name: Publish install page
 
@@ -45,7 +45,7 @@ jobs:
         run: npm test
 
       - name: Build the install page
-        run: node build.mjs --site
+        run: node scripts/build.mjs --site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

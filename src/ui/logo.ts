@@ -1,7 +1,7 @@
 /**
  * The logo (assets/logo.svg), drawn with DOM calls rather than an <img> or innerHTML:
  * some sites' security policies block data: images and HTML strings, but not this.
- * build.mjs reads the SVG file and passes it in as __LOGO__.
+ * scripts/build.mjs reads the SVG file and passes it in as __LOGO__.
  */
 export type LogoNode = [tag: string, attrs: Record<string, string>, children: LogoNode[]];
 declare const __LOGO__: LogoNode;

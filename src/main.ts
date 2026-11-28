@@ -1,4 +1,4 @@
-import { createApp, type App } from './panel';
+import { createApp, type App } from './ui/panel';
 
 declare global {
   interface Window {

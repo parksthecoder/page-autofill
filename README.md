@@ -32,9 +32,9 @@ It works on most web forms. See [Limitations](docs/LIMITATIONS.md) for the few k
 
 1. **Open the install page** in Chrome or Edge: 👉 **[parksthecoder.github.io/page-autofill](https://parksthecoder.github.io/page-autofill/)**
 2. **Show your bookmarks bar** (in Edge, the *favorites bar*): `Ctrl`+`Shift`+`B` on Windows, or `⌘`+`Shift`+`B` on Mac.
-3. **Drag the 😉 Autofill button** onto the bookmarks bar. Drag it, don't click it.
-4. **Practise** on the [practice form](https://parksthecoder.github.io/page-autofill/practice-form.html), a made-up form that sends nothing anywhere.
-5. **Use it.** On your form, click **😉 Autofill** → **+ Save page as template** → untick personal details → **Save**. Next time, click **😉 Autofill** → **Fill**.
+3. **Drag the 😉✍️ Autofill button** onto the bookmarks bar. Drag it, don't click it.
+4. **🧪 Try it on the [practice form](https://parksthecoder.github.io/page-autofill/practice-form.html) first.** It's a made-up visit form that sends nothing anywhere, so you can try every button safely.
+5. **Use it.** On your form, click **😉✍️ Autofill** → **+ Save page as template** → untick personal details → **Save**. Next time, click **😉✍️ Autofill** → **Fill**.
 
 **Updating** is just as quick: when a new version comes out, open the install page again, drag the button onto the bar, and delete the old bookmark (right-click it → **Delete**). Your saved templates are kept.
 
@@ -46,8 +46,8 @@ Use this instead of the Quick start if you'd rather keep your own copy, for exam
 
 1. **Download.** On this page, click the green **Code** button, then **Download ZIP**.
 2. **Unzip it.** On Windows, right-click the ZIP file → **Extract All…** → **Extract**. On Mac, double-click it.
-3. **Open `dist/install.html`** from the unzipped folder in Chrome or Edge, and drag the **😉 Autofill** button onto your bookmarks bar.
-4. **Practise** on `dist/practice-form.html`, then use it as in step 5 of the Quick start.
+3. **Open `dist/install.html`** from the unzipped folder in Chrome or Edge, and drag the **😉✍️ Autofill** button onto your bookmarks bar.
+4. **🧪 Try it on `dist/practice-form.html` first**, then use it as in step 5 of the Quick start.
 
 ### Bookmarklet or extension?
 
@@ -122,8 +122,8 @@ Depending on where you are and what data you handle, rules like these may apply.
 
 Page Autofill is written in TypeScript with no runtime dependencies, and tested automatically on Windows, Mac and Linux. Node.js is only needed to build and test it, not to use it.
 
-- **[CONTRIBUTING.md](CONTRIBUTING.md):** setting up, how the project fits together, tests, and publishing releases.
-- **[SECURITY.md](SECURITY.md):** how to report a security problem privately, and how data is handled.
+- **[Contributing guide](docs/CONTRIBUTING.md):** setting up, how the project fits together, tests, and publishing releases.
+- **[Security policy](docs/SECURITY.md):** how to report a security problem privately, and how data is handled.
 - **[CHANGELOG.md](CHANGELOG.md):** what changed in each version.
 
 ## Disclaimer

@@ -1,7 +1,7 @@
 /** Filling saved values into the page, and undoing a fill. */
 import { clean, tagOf, typeOf, type Fillable } from './dom';
 import { locate, locateDetailed } from './locate';
-import type { FieldEntry, FillReport, Restore } from './types';
+import type { FieldEntry, FillReport, Restore } from '../types';
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const pad = (n: number) => String(n).padStart(2, '0');

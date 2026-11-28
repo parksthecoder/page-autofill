@@ -1,6 +1,6 @@
 /** Finding the live element on the page for a saved field. */
 import { candidates, docAt, labelOf, type Fillable } from './dom';
-import type { FieldEntry } from './types';
+import type { FieldEntry } from '../types';
 
 /* --------------------------------------------------------------------- locate */
 
