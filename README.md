@@ -23,6 +23,8 @@ Some web forms ask the same questions every time, with dozens of dropdowns and c
 - **Private.** No server, no account, no tracking. It doesn't use the internet at all.
 - **Nothing to install** if you use the bookmarklet, and no admin rights needed.
 
+It works on most web forms. See [Limitations](docs/LIMITATIONS.md) for the few kinds of fields it can't handle yet.
+
 ## Quick start
 
 > [!TIP]
@@ -115,15 +117,6 @@ Depending on where you are and what data you handle, rules like these may apply.
 | **PCI DSS** | Worldwide (card industry standard) | Payment card data |
 
 **This tool is not "HIPAA compliant" or "GDPR compliant" on its own, and no tool is.** Compliance depends on how an organisation uses software, its policies and its safeguards. The tool sends nothing over the internet, but where and how you store templates, and what you put in them, is up to you and your organisation.
-
-## Limitations
-
-- **Custom dropdowns.** Some dropdowns are built from styled `div`s rather than a real `<select>`, and the tool can't see those yet. Many libraries, such as Select2 and Chosen, keep a hidden real `<select>` underneath, and that one works.
-- **Cross-origin iframes.** Fields inside an iframe from a different domain can't be reached. Same-domain iframes work.
-- **Strict security policies.** A few sites block bookmarklets from running at all. If clicking the bookmark does nothing, use the extension. Its injected script isn't affected by the site's security policy.
-- **Web components.** Fields inside a web component's shadow DOM, used by some newer sites such as Salesforce Lightning, can't be seen yet.
-- **Rich text editors.** Formatted text boxes, such as CKEditor or TinyMCE, aren't real form fields, so they aren't saved or filled. Plain text boxes work.
-- **Browsers.** Built and tested for Google Chrome and Microsoft Edge on Windows and Mac. Not for desktop apps or Citrix.
 
 ## For developers
 

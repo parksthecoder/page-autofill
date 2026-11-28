@@ -278,7 +278,7 @@ With the bookmark, templates are stored in that website's data in your browser, 
 Read the message in the panel: it says what was skipped and why. See [When a page has changed](#9-when-a-page-has-changed).
 
 **A dropdown on my form isn't listed.**
-Some websites draw their own dropdowns instead of using a standard one, and Page Autofill can't see those yet. The same goes for formatted text boxes (rich text editors), fields inside some modern page components, and fields inside an embedded page from another website.
+Some websites draw their own dropdowns instead of using a standard one, and Page Autofill can't see those yet. The same goes for formatted text boxes (rich text editors), fields inside some modern page components, and fields inside an embedded page from another website. See [Limitations](LIMITATIONS.md) for the full list.
 
 **The panel is covering something.**
 Drag it by its title bar, or minimize it.

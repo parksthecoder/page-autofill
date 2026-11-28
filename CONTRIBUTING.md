@@ -55,7 +55,7 @@ pages/                The install page template and the practice form
 assets/               The logo (logo.svg), the header banners made from it, and the previous logo
 scripts/              Icon, banner and screenshot generators
 test/                 End-to-end tests (bookmarklet and extension) and their demo pages
-docs/                 The user guide and its screenshots
+docs/                 The user guide, its screenshots, and the list of limitations
 .github/workflows/    Tests on Windows, Mac and Linux (test.yml); publishing the install page (pages.yml)
 build.mjs             Type-checks, bundles and writes dist/ (and _site/ for the hosted install page)
 dist/                 Built output, committed so people can install without building
