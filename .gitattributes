@@ -1,0 +1,3 @@
+# Keep line endings the same on Windows, Mac and Linux, so builds match byte for byte.
+* text=auto eol=lf
+*.png binary

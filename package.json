@@ -1,0 +1,43 @@
+{
+  "name": "page-autofill",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Fill out a web form once, then fill it again in one click. A bookmarklet and Chrome/Edge extension that keeps everything in your browser.",
+  "keywords": [
+    "autofill",
+    "form",
+    "bookmarklet",
+    "chrome-extension",
+    "edge-extension",
+    "templates",
+    "productivity"
+  ],
+  "author": "Page Autofill contributors",
+  "homepage": "https://parksthecoder.github.io/page-autofill/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/parksthecoder/page-autofill.git"
+  },
+  "bugs": {
+    "url": "https://github.com/parksthecoder/page-autofill/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node build.mjs && node test/e2e.mjs && node test/extension.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "screenshots": "node build.mjs && node scripts/screenshots.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.61.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "typescript": "7.0.2"
+  }
+}

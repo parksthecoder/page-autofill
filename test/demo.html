@@ -1,0 +1,34 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Visit note</title></head>
+<body>
+<h1>Visit note</h1>
+<form>
+  <label>Visit reason <input id="reason" name="reason"></label><br>
+  <label for="ptype">Visit type</label>
+  <select id="ptype" name="ptype">
+    <option value="">-- Select --</option><option value="1">New patient</option><option value="2">Follow-up</option>
+  </select><br>
+  <table><tr><td>Provider notes</td><td><textarea name="notes"></textarea></td></tr></table>
+  <label><input type="checkbox" name="consent"> Consent signed</label><br>
+  <span>Status</span>
+  <label><input type="radio" name="status" value="stable"> Stable</label>
+  <label><input type="radio" name="status" value="worse"> Worse</label><br>
+  <label>Visit date <input type="date" name="vdate"></label><br>
+  <label>Region <select id="region"><option value="">--</option><option value="west">West</option><option value="east">East</option></select></label>
+  <label>Clinic <select id="clinic"><option value="">(choose region first)</option></select></label><br>
+  <label>Patient name <input id="pname" name="pname"></label><br>
+  <!-- A placeholder whose value isn't empty: recognised by its wording -->
+  <label>Severity <select id="severity"><option value="0">Please select</option><option value="1">Mild</option><option value="2">Moderate</option><option value="3">Severe</option></select></label><br>
+  <!-- Radios with no name attribute: each is its own group and all have value "on" -->
+  <label><input type="radio"> Urgent</label>
+  <label><input type="radio"> Callback</label><br>
+  <!-- Unlabelled dropdowns with no id or name: only their position identifies them -->
+  <div id="grid">
+    <select><option value="">-</option><option value="a">A</option><option value="b">B</option><option value="c">C</option></select>
+    <select><option value="">-</option><option value="a">A</option><option value="b">B</option><option value="c">C</option></select>
+    <select><option value="">-</option><option value="a">A</option><option value="b">B</option><option value="c">C</option></select>
+  </div>
+</form>
+<iframe src="/frame.html" width="400" height="80"></iframe>
+<script src="/demo.js"></script>
+</body></html>

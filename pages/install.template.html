@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Page Autofill</title>
+<link rel="icon" href="%FAVICON%">
+<style>
+  :root { --bg: #fff; --fg: #1f2328; --muted: #656d76; --line: #d0d7de; --soft: #f6f8fa; --accent: #1f6feb; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --fg: #e6edf3; --muted: #8d96a0; --line: #30363d; --soft: #161b22; --accent: #2f81f7; } }
+  body { background: var(--bg); color: var(--fg); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; padding: 32px 16px; }
+  main { max-width: 680px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; font-size: 28px; }
+  h2 { font-size: 18px; margin: 32px 0 8px; }
+  p, li { color: var(--fg); }
+  .muted { color: var(--muted); }
+  .drag { display: inline-block; margin: 12px 0; padding: 10px 18px; border-radius: 8px; background: var(--accent); color: #fff;
+          font-weight: 600; text-decoration: none; cursor: grab; }
+  ol { padding-left: 22px; }
+  code, kbd { background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; font-size: 14px; }
+  textarea { width: 100%; height: 70px; font: 12px ui-monospace, monospace; background: var(--soft); color: var(--fg);
+             border: 1px solid var(--line); border-radius: 6px; padding: 6px; box-sizing: border-box; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 4px 20px; margin-top: 16px; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand svg { width: 64px; height: 64px; flex: none; }
+  .warn { border-left: 4px solid #d29922; }
+  .version { font-size: 15px; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; vertical-align: middle; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    %LOGO%
+    <div>
+      <h1>Page Autofill <span class="version">v%VERSION%</span></h1>
+      <p class="muted" style="margin:0">Fill out a web form once, then fill it again in one click. Works in Google Chrome and Microsoft Edge on Windows and Mac. Everything stays in your browser.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>1. Add the bookmark</h2>
+    <p>Show your bookmarks bar (in Edge, the <i>favorites bar</i>): press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> on Windows, or <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> on Mac. Then <b>drag this button onto it</b>:</p>
+    <a class="drag" href="%BOOKMARKLET%" onclick="alert('Drag this button to your bookmarks bar instead of clicking it.'); return false;">😈 Autofill</a>
+    <p class="muted">Bookmarks can't have their own picture, so the 😈 in its name stands in for the logo. You can rename it to anything you like.</p>
+    <details>
+      <summary class="muted">Can't drag? Add it by hand</summary>
+      <p>Click in the box below and copy all of it (<kbd>Ctrl</kbd>+<kbd>C</kbd> on Windows, <kbd>⌘</kbd>+<kbd>C</kbd> on Mac). In Chrome, right-click the bookmarks bar → <b>Add page…</b>; in Edge, add a new favorite from the favorites manager. Name it <code>😈 Autofill</code> and paste the code into the URL box.</p>
+      <textarea readonly onclick="this.select()">%BOOKMARKLET%</textarea>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>2. Use it</h2>
+    <ol>
+      <li>Open your form and fill it out by hand once, <b>using only the answers that are the same for everyone</b>. Leave names, record numbers and other personal details blank.</li>
+      <li>Click the <b>Autofill</b> bookmark. A small panel opens in the top-right corner.</li>
+      <li>Click <b>+ Save page as template</b> and give it a name, like "Routine follow-up".</li>
+      <li>Untick any fields you don't want filled, then click <b>Save</b>. Unticked fields' values are never saved.</li>
+      <li>Next time, open the page, click <b>Autofill</b>, then <b>Fill</b>. The filled fields flash green. Filled the wrong one? Click <b>Undo fill</b>.</li>
+    </ol>
+    <p><b>New to this?</b> Try it first on the <a href="practice-form.html">practice form</a>, a made-up visit form that sends nothing anywhere.
+      For pictures of every step, see %GUIDE%.</p>
+    <p class="muted">You can save several templates for each page. The one you used most recently is picked automatically.
+      Type <code>{{today}}</code>, <code>{{today+7}}</code> or <code>{{time}}</code> as a value to insert the current date or time.</p>
+  </div>
+
+  <div class="card">
+    <h2>Updating</h2>
+    <p>This page has <b>version %VERSION%</b>. The version you have is shown at the bottom-right of the Page Autofill panel.</p>
+    <p>If yours is older, drag the button above onto your bookmarks bar again, then delete the old bookmark (right-click it → <b>Delete</b>).
+      <b>Your saved templates are kept.</b></p>
+  </div>
+
+  <div class="card warn">
+    <h2>Keep private information out</h2>
+    <p><b>Never save patient information, personal details, ID numbers, payment details or passwords in a template.</b>
+      Templates are stored unencrypted in this browser, and anyone who uses this browser profile can see them.
+      If you work with health records, privacy rules such as HIPAA still apply. Check that your workplace allows tools like this.</p>
+    <p class="muted">Always check a form before you submit it. This tool is provided as-is, with no warranty: use it at your own risk.</p>
+  </div>
+</main>
+</body>
+</html>

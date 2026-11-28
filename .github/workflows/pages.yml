@@ -1,0 +1,62 @@
+# Publishes the install page to GitHub Pages, so people can install Page Autofill from a link.
+# Runs when you publish a GitHub Release (see "Releasing a new version" in the README),
+# or by hand from the Actions tab. It only publishes if every test passes.
+name: Publish install page
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One publish at a time; don't cancel one that's already running.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Check the release tag matches package.json
+        if: github.event_name == 'release'
+        shell: bash
+        run: |
+          version="v$(node -p "require('./package.json').version")"
+          if [ "$GITHUB_REF_NAME" != "$version" ]; then
+            echo "::error::The release tag is $GITHUB_REF_NAME but package.json says $version. Name the release tag $version."
+            exit 1
+          fi
+
+      - name: Install Chromium for the tests
+        run: npx playwright install --with-deps chromium
+      - name: Test before publishing
+        run: npm test
+
+      - name: Build the install page
+        run: node build.mjs --site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice form · Page Autofill</title>
+<style>
+  :root { --bg: #f4f6f8; --card: #fff; --fg: #1f2328; --muted: #59636e; --line: #d0d7de; --accent: #1f6feb; --head: #24292f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { background: var(--head); color: #fff; padding: 12px 24px; display: flex; align-items: center; gap: 16px; }
+  header b { font-size: 16px; }
+  header span { opacity: .75; }
+  .notice { background: #fff8c5; border-bottom: 1px solid #e3c94b; padding: 8px 24px; font-size: 13px; }
+  main { max-width: 860px; padding: 20px 24px 48px; }
+  h1 { font-size: 22px; margin: 4px 0 16px; }
+  fieldset { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px 16px; margin: 0 0 16px; }
+  legend { font-weight: 600; padding: 0 6px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 16px; }
+  .grid label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+  input[type=text], input[type=date], select, textarea { font: inherit; color: var(--fg); padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  textarea { width: 100%; min-height: 70px; resize: vertical; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #eaeef2; }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+  td:first-child { width: 40%; }
+  td select { width: 100%; }
+  .checks { display: flex; gap: 22px; flex-wrap: wrap; }
+  .checks label { display: flex; align-items: center; gap: 6px; }
+  .personal { border-color: #f0b6b6; }
+  .personal legend { color: #b42318; }
+  .actions { display: flex; gap: 10px; align-items: center; }
+  button { font: inherit; padding: 8px 16px; border-radius: 6px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  #result { color: #1a7f37; font-weight: 600; }
+</style>
+</head>
+<body>
+<header><b>Example Clinic</b><span>Visit documentation</span></header>
+<div class="notice"><b>Practice page.</b> This form is made up and nothing you enter goes anywhere. Use pretend details only, never real patient information.</div>
+<main>
+  <h1>Visit note</h1>
+  <form id="visit">
+    <fieldset class="personal">
+      <legend>Patient (changes every visit: don't save these)</legend>
+      <div class="grid">
+        <label>Patient name <input type="text" id="patient-name" name="patient_name"></label>
+        <label>Date of birth <input type="date" id="dob" name="dob"></label>
+        <label>Record number <input type="text" id="record-no" name="record_no"></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Visit</legend>
+      <div class="grid">
+        <label>Visit date <input type="date" id="visit-date" name="visit_date"></label>
+        <label>Visit type
+          <select id="visit-type" name="visit_type">
+            <option value="">Select…</option><option value="routine">Routine</option><option value="follow-up">Follow-up</option><option value="new">New patient</option><option value="urgent">Urgent</option>
+          </select>
+        </label>
+        <label>Provider
+          <select id="provider" name="provider">
+            <option value="">Select…</option><option value="p1">Dr. A. Rivera</option><option value="p2">Dr. B. Chen</option><option value="p3">N.P. C. Okafor</option>
+          </select>
+        </label>
+        <label>Region
+          <select id="region" name="region">
+            <option value="">Select…</option><option value="north">North</option><option value="south">South</option>
+          </select>
+        </label>
+        <label>Location
+          <select id="location" name="location"><option value="">Choose a region first</option></select>
+        </label>
+        <label>Follow-up in
+          <select id="follow-up" name="follow_up">
+            <option value="">Select…</option><option value="none">No follow-up</option><option value="1w">1 week</option><option value="2w">2 weeks</option><option value="1m">1 month</option><option value="3m">3 months</option>
+          </select>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Assessment</legend>
+      <table>
+        <thead><tr><th>Item</th><th>Finding</th></tr></thead>
+        <tbody id="assessment"></tbody>
+      </table>
+    </fieldset>
+
+    <fieldset>
+      <legend>Checks</legend>
+      <div class="checks">
+        <label><input type="checkbox" name="consent"> Consent signed</label>
+        <label><input type="checkbox" name="allergies_reviewed"> Allergies reviewed</label>
+        <label><input type="checkbox" name="meds_reviewed"> Medications reviewed</label>
+      </div>
+      <p style="margin:14px 0 6px">Overall status</p>
+      <div class="checks">
+        <label><input type="radio" name="status" value="stable"> Stable</label>
+        <label><input type="radio" name="status" value="improving"> Improving</label>
+        <label><input type="radio" name="status" value="worse"> Worse</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Notes</legend>
+      <textarea id="notes" name="notes" aria-label="Notes"></textarea>
+    </fieldset>
+
+    <div class="actions">
+      <button type="submit" class="primary">Submit</button>
+      <button type="reset">Clear form</button>
+      <span id="result" role="status"></span>
+    </div>
+  </form>
+</main>
+<script>
+  // Assessment rows: lots of dropdowns, like many real documentation forms. Each starts on
+  // "Please select", and its colour shows the answer once one is picked.
+  const items = ['Appearance', 'Mood', 'Speech', 'Orientation', 'Mobility', 'Pain level', 'Appetite', 'Sleep'];
+  const findings = [
+    ['Within normal limits', '#dafbe1'],
+    ['Mildly abnormal', '#fff8c5'],
+    ['Abnormal', '#ffebe9'],
+    ['Not assessed', '#eaeef2'],
+  ];
+  const colour = (select) => (select.style.backgroundColor = select.value ? findings[select.value - 1][1] : '');
+  const body = document.getElementById('assessment');
+  items.forEach((item, i) => {
+    const row = body.insertRow();
+    row.insertCell().textContent = item;
+    const select = document.createElement('select');
+    select.name = 'assess_' + i;
+    select.add(new Option('Please select', ''));
+    findings.forEach(([text, bg], j) => {
+      const option = new Option(text, String(j + 1));
+      option.style.backgroundColor = bg;
+      select.add(option);
+    });
+    select.addEventListener('change', () => colour(select));
+    row.insertCell().append(select);
+  });
+  document.getElementById('visit').addEventListener('reset', () => setTimeout(() => body.querySelectorAll('select').forEach(colour)));
+
+  // Location depends on region, and loads a moment later (like a real server request).
+  const locations = { north: ['North Main Street', 'Lakeside'], south: ['Harbor View', 'Southgate'] };
+  document.getElementById('region').addEventListener('change', (e) => {
+    const location = document.getElementById('location');
+    location.replaceChildren(new Option('Loading…', ''));
+    setTimeout(() => {
+      const list = locations[e.target.value] || [];
+      location.replaceChildren(new Option(list.length ? 'Select…' : 'Choose a region first', ''), ...list.map((l) => new Option(l, l.toLowerCase().replace(/\W+/g, '-'))));
+    }, 300);
+  });
+
+  // Practice only: never send anything.
+  document.getElementById('visit').addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('result').textContent = 'Practice only: nothing was sent.';
+  });
+  document.getElementById('visit').addEventListener('reset', () => (document.getElementById('result').textContent = ''));
+</script>
+</body>
+</html>
