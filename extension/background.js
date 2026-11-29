@@ -27,9 +27,10 @@ chrome.commands.onCommand.addListener((command, tab) => {
   if (command === 'fill-last' && tab?.id) run(tab.id, 'fill');
 });
 
-// Unused templates delete themselves after 30 days (see src/core/expiry.ts). The extension keeps
-// every site's templates in its own storage, so it can sweep out expired ones in the background:
-// when the browser starts, and every 6 hours, even if the panel is never opened again.
+// Unused templates delete themselves after 30 days (see src/core/expiry.ts). They're always
+// deleted before anything is shown or filled. The extension keeps every site's templates in its
+// own storage, so it also sweeps out expired ones whenever the browser starts and when the
+// extension is installed or updated, even if the panel is never opened again.
 const TEMPLATES_KEY = '__page_autofill_v1__:';
 const KEEP_DAYS = 30;
 const DAY = 24 * 60 * 60 * 1000;
@@ -51,11 +52,5 @@ async function purgeExpired(now = Date.now()) {
   return removed;
 }
 
-chrome.runtime.onInstalled.addListener(() => {
-  chrome.alarms.create('purge-expired', { periodInMinutes: 6 * 60 });
-  purgeExpired();
-});
 chrome.runtime.onStartup.addListener(() => purgeExpired());
-chrome.alarms.onAlarm.addListener((alarm) => {
-  if (alarm.name === 'purge-expired') purgeExpired();
-});
+chrome.runtime.onInstalled.addListener(() => purgeExpired());

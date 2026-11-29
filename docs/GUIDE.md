@@ -221,7 +221,7 @@ Some forms are filled differently depending on the shift, for example 7:00 am, 3
 
 - **Unused templates delete themselves after 30 days.** Under the template's name, the panel shows when it was last used and the date it will delete itself if it isn't used again. Filling, saving and importing all count as using it. It turns amber when there are 3 days or fewer left. This keeps old data from lingering in a browser after you stop using a system:
   - With the **bookmark**, templates are checked and expired ones deleted the next time you open Page Autofill on that website, before anything can be filled. The panel tells you what it deleted.
-  - With the **extension**, expired templates are also swept out automatically in the background, a few times a day, even if you never open the panel again.
+  - With the **extension**, expired templates are also swept out automatically whenever the browser starts, even if you never open the panel again.
 - **Delete** removes the chosen template. It asks first.
 - **Export** saves all your templates for this website to a file. It's worth doing now and then: with the bookmark, clearing your browser's cookies and site data also clears your templates.
 - **Import** restores templates from an exported file. Damaged files are refused safely.

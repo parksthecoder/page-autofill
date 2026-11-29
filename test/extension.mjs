@@ -91,11 +91,11 @@ const swept = await worker.evaluate(async () => {
   });
   const removed = await purgeExpired();
   const left = await chrome.storage.local.get('__page_autofill_v1__:https://example.test');
-  const alarm = await chrome.alarms.get('purge-expired');
-  return { removed, left: left['__page_autofill_v1__:https://example.test'].map((t) => t.id), alarm: alarm?.periodInMinutes };
+  return { removed, left: left['__page_autofill_v1__:https://example.test'].map((t) => t.id) };
 });
-assert.deepEqual(swept, { removed: 1, left: ['recent'], alarm: 360 });
-console.log('✓ extension: background sweep deletes templates unused for 30 days, every 6 hours');
+assert.deepEqual(swept, { removed: 1, left: ['recent'] });
+assert.deepEqual(manifest.permissions, ['activeTab', 'scripting', 'storage'], 'only the three permissions it needs');
+console.log('✓ extension: the startup sweep deletes templates unused for 30 days, with only three permissions');
 
 /* ---------- Pages Chrome protects get a red "!" badge instead of failing silently ---------- */
 await page.goto('chrome://version');
