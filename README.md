@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" width="100%" alt="Page Autofill: fill out a web form once, then fill it again in one click. A bookmarklet and Chrome/Edge extension for Windows and Mac. Everything stays in your browser, locally.">
 
-<img src="docs/images/06-fill.png" width="100%" alt="Page Autofill filling a practice visit form: filled fields are outlined in green and the panel says 19 fields were filled">
+<img src="docs/images/overview.png" width="100%" alt="Page Autofill on a practice visit form: pick a template and click Fill. It can also read the shift start time from the page and load the matching template for you. Filled fields are outlined in green, a colleague's existing answers stay outlined in amber, and the panel says what happened, with an Undo button.">
 
 </div>
 

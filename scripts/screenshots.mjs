@@ -46,14 +46,29 @@ const settle = () => page.waitForTimeout(350);
  */
 async function annotate(notes, p = page, key = null) {
   const boxes = [];
-  for (const n of notes) boxes.push({ ...(await n.at.boundingBox()), text: n.text, side: n.side ?? 'left', badge: n.badge ?? 'corner' });
+  for (const n of notes) {
+    if (n.swatch) {
+      boxes.push({ swatch: n.swatch, text: n.text });
+      continue;
+    }
+    // `at` can be one locator or several; several get one ring around them all.
+    const rects = await Promise.all([n.at].flat().map((l) => l.boundingBox()));
+    const x = Math.min(...rects.map((r) => r.x));
+    const y = Math.min(...rects.map((r) => r.y));
+    const width = Math.max(...rects.map((r) => r.x + r.width)) - x;
+    const height = Math.max(...rects.map((r) => r.y + r.height)) - y;
+    boxes.push({ x, y, width, height, text: n.text, side: n.side ?? 'left', badge: n.badge ?? 'corner' });
+  }
   await p.evaluate(([boxes, key]) => {
     document.getElementById('__shots__')?.remove();
     const layer = document.createElement('div');
     layer.id = '__shots__';
     layer.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:2147483647;font:600 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif';
     document.documentElement.append(layer); // on the page first, so the labels can be measured
-    boxes.forEach((b, i) => {
+    let n = 0;
+    boxes.forEach((b) => {
+      if (b.swatch) return; // explained in the key only
+      const i = n++;
       const pad = 5;
       const ring = document.createElement('div');
       ring.style.cssText = `position:fixed;left:${b.x - pad}px;top:${b.y - pad}px;width:${b.width + pad * 2}px;height:${b.height + pad * 2}px;border:3px solid #e5484d;border-radius:9px;box-shadow:0 0 0 4px rgba(229,72,77,.18)`;
@@ -62,15 +77,22 @@ async function annotate(notes, p = page, key = null) {
       const num = document.createElement('span');
       num.style.cssText = 'flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:#e5484d';
       num.textContent = String(i + 1);
-      tag.append(num, b.text);
+      tag.append(num, [b.text].flat().join(' '));
       layer.append(ring, tag);
       if (key) {
         // Crowded spot: a numbered badge on the ring, and the text goes in the key box.
         tag.style.cssText = 'position:fixed;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e5484d;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25)';
         tag.replaceChildren(String(i + 1));
-        // 'corner' sits on the ring's top-left corner; 'left'/'right' sit beside it, clear of other rows.
+        // 'corner' sits on the ring's top-left corner; the others sit beside it, clear of other rows.
         const mid = b.y + b.height / 2 - 13;
-        const [x, y] = { corner: [b.x - pad - 13, b.y - pad - 13], left: [b.x - pad - 32, mid], right: [b.x + b.width + pad + 6, mid] }[b.badge];
+        const centre = b.x + b.width / 2 - 13;
+        const [x, y] = {
+          corner: [b.x - pad - 13, b.y - pad - 13],
+          left: [b.x - pad - 32, mid],
+          right: [b.x + b.width + pad + 6, mid],
+          above: [centre, b.y - pad - 32],
+          below: [centre, b.y + b.height + pad + 6],
+        }[b.badge];
         tag.style.left = `${x}px`;
         tag.style.top = `${y}px`;
         return;
@@ -89,14 +111,35 @@ async function annotate(notes, p = page, key = null) {
     });
     if (key) {
       const box = document.createElement('div');
-      box.style.cssText = `position:fixed;left:${key.x}px;top:${key.y}px;width:${key.width ?? 320}px;padding:12px 14px;display:grid;gap:9px;background:#fff;color:#1f2328;border:2px solid #e5484d;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18)`;
-      boxes.forEach((b, i) => {
+      box.style.cssText = `position:fixed;left:${key.x}px;top:${key.y}px;width:${key.width ?? 320}px;padding:12px 14px;display:grid;gap:${key.gap ?? 9}px;background:#fff;color:#1f2328;border:2px solid #e5484d;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18);font-size:${key.fontSize ?? 14}px`;
+      if (key.title) {
+        const title = document.createElement('div');
+        title.style.cssText = 'font-size:1.2em;font-weight:700;margin-bottom:2px';
+        title.textContent = key.title;
+        box.append(title);
+      }
+      let k = 0;
+      boxes.forEach((b) => {
         const row = document.createElement('div');
-        row.style.cssText = 'display:flex;gap:10px;align-items:flex-start';
+        row.style.cssText = 'display:flex;gap:10px;align-items:flex-start;line-height:1.3';
         const num = document.createElement('span');
-        num.style.cssText = 'flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e5484d;color:#fff';
-        num.textContent = String(i + 1);
-        row.append(num, b.text);
+        if (b.swatch) num.style.cssText = `flex:none;width:22px;height:22px;border-radius:6px;border:3px solid ${b.swatch};background:#fff`;
+        else {
+          num.style.cssText = 'flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e5484d;color:#fff;font-size:13px';
+          num.textContent = String(++k);
+        }
+        // Text can be [name, explanation]: the name is bold, the explanation plain.
+        const text = document.createElement('span');
+        const [name, ...rest] = [b.text].flat();
+        if (rest.length) {
+          const strong = document.createElement('b');
+          strong.textContent = name;
+          const plain = document.createElement('span');
+          plain.style.fontWeight = '400';
+          plain.textContent = ' ' + rest.join(' ');
+          text.append(strong, plain);
+        } else text.textContent = name;
+        row.append(num, text);
         box.append(row);
       });
       layer.append(box);
@@ -358,7 +401,7 @@ await annotate(
     { at: page.locator('#__page_autofill_host__ select.grow'), text: '…and picks that shift\'s template for you' },
   ],
   page,
-  { x: 905, y: 340, width: 355 },
+  { x: 905, y: 400, width: 355 },
 );
 await shot('13-shift-templates');
 
@@ -371,6 +414,50 @@ await annotate(
 );
 await shot('14-shift-start', await panelClip(24, 360));
 await btn('Cancel').click();
+
+/* ------------------------------------- overview: every part of the panel */
+// A real result to explain: the 7:00 am shift template, filled into a form a colleague has
+// already started, so the picture shows the shift start, kept answers, the status and Undo.
+// Replace the short 7:00 am template from the shift shots with a complete one.
+await page.goto(`${base}/practice-form.html`);
+await page.fill('#begin-time', '07:00 am');
+await runBookmarklet();
+await btn('Delete').click(); // the 7:00 am shift template, picked automatically
+await page.locator('#__page_autofill_host__ .status', { hasText: 'Deleted' }).waitFor();
+await fillByHand();
+for (const id of ['#patient-name', '#dob', '#record-no']) await page.fill(id, '');
+await page.fill('#end-time', '03:00 pm');
+await btn('+ Save page as template').click();
+await btn('Save').click();
+await page.locator('#__page_autofill_host__ .status', { hasText: 'Saved' }).waitFor();
+
+// The whole practice page, with the panel where it normally sits, after a real fill.
+await page.setViewportSize({ width: 1280, height: 900 });
+await page.goto(`${base}/practice-form.html`);
+await page.fill('#begin-time', '07:00 am');
+await page.selectOption('#visit-type', 'follow-up');
+await page.selectOption('#provider', 'p1');
+for (const [i, v] of [[0, '3'], [1, '2']]) await page.selectOption(`select[name=assess_${i}]`, v);
+await runBookmarklet();
+await btn('Fill').click();
+await page.locator('#__page_autofill_host__ .status', { hasText: 'Kept' }).waitFor();
+await settle();
+
+const host = page.locator('#__page_autofill_host__');
+await annotate(
+  [
+    { at: host.locator('.shift-line'), text: ['Is able to read a shift start time', "on the page. It's optional: templates work without one."], badge: 'left' },
+    { at: [host.locator('select.grow'), btn('Fill')], text: ['Pick your template', "and click Fill. If the page shows the shift's start time, the matching template is loaded for you."], badge: 'left' },
+    { at: [host.locator('.status'), btn('Undo fill')], text: ['Tells you what happened', 'and Undo puts it all back'], badge: 'left' },
+    { swatch: '#16a34a', text: ['Green', 'filled from your template'] },
+    { swatch: '#d97706', text: ["Amber", "a colleague's answer, kept"] },
+  ],
+  page,
+  { x: 905, y: 462, width: 355, fontSize: 15 },
+);
+await page.screenshot({ path: `${OUT}/overview.png` });
+console.log(`${OUT}/overview.png`);
+await clearNotes();
 await browser.close();
 
 /* ------------------------------------------------- 14–15. the extension */

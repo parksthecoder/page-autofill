@@ -9,6 +9,10 @@ This guide walks you through installing Page Autofill and every part of it, with
 > [!IMPORTANT]
 > **Use at your own risk, and never save private information in a template.** That includes patient details, names, ID numbers, payment details and passwords. Always check a form before you submit it. Read [Privacy, HIPAA and sensitive data](../README.md#privacy-hipaa-and-sensitive-data) before using this at work, and check that your workplace allows tools like this.
 
+**At a glance**
+
+![Page Autofill on the practice form: pick a template and click Fill (it can also load the matching shift template from the page's start time), with filled fields outlined in green and kept answers in amber](images/overview.png)
+
 **Contents**
 
 1. [Download it](#1-download-it)
