@@ -6,36 +6,68 @@
 <title>Install Page Autofill</title>
 <link rel="icon" href="%FAVICON%">
 <style>
-  :root { --bg: #fff; --fg: #1f2328; --muted: #656d76; --line: #d0d7de; --soft: #f6f8fa; --accent: #1f6feb; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --fg: #e6edf3; --muted: #8d96a0; --line: #30363d; --soft: #161b22; --accent: #2f81f7; } }
-  body { background: var(--bg); color: var(--fg); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; padding: 32px 16px; }
-  main { max-width: 680px; margin: 0 auto; }
-  h1 { margin: 0 0 4px; font-size: 28px; }
-  h2 { font-size: 18px; margin: 32px 0 8px; }
-  p, li { color: var(--fg); }
-  .muted { color: var(--muted); }
-  .drag { display: block; width: fit-content; margin: 18px auto; padding: 10px 18px; border-radius: 8px; background: var(--accent); color: #fff;
-          font-weight: 600; text-decoration: none; cursor: grab; }
-  ol { padding-left: 22px; }
-  code, kbd { background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; font-size: 14px; }
-  textarea { width: 100%; height: 70px; font: 12px ui-monospace, monospace; background: var(--soft); color: var(--fg);
-             border: 1px solid var(--line); border-radius: 6px; padding: 6px; box-sizing: border-box; }
-  .card { border: 1px solid var(--line); border-radius: 10px; padding: 4px 20px; margin-top: 16px; }
-  .brand { text-align: center; margin-bottom: 8px; }
-  .brand svg { width: 64px; height: 64px; display: block; margin: 0 auto 6px; }
-  .brand p { max-width: 520px; margin: 6px auto 0; }
-  .warn { border-left: 4px solid #d29922; }
-  .practice { background: #f0fbf3; border: 2px solid #2da44e; padding-bottom: 18px; }
-  .practice h2 { margin-top: 22px; }
-  .practice-btn { display: block; width: fit-content; margin: 16px auto 4px; padding: 11px 20px; border-radius: 8px;
-                  background: #1f883d; color: #fff; font-weight: 700; text-decoration: none; font-size: 17px; }
-  .practice-btn:hover { background: #1a7f37; }
-  @media (prefers-color-scheme: dark) {
-    .practice { background: #0f2417; border-color: #2ea043; }
-    .practice-btn { background: #238636; }
-    .practice-btn:hover { background: #2ea043; }
+  :root {
+    --page: #f4f6f9; --card: #ffffff; --fg: #1f2328; --muted: #59636e; --line: #e1e6ec; --soft: #f6f8fa;
+    --accent: #1f6feb; --accent-hover: #1a5fd0; --green: #1f883d; --green-hover: #1a7f37;
+    --step: #ddf4ff; --step-fg: #0550ae; --warn: #d29922; --warn-bg: #fffbeb;
+    --shadow: 0 1px 2px rgba(31, 35, 40, .06), 0 4px 14px rgba(31, 35, 40, .06);
   }
-  .version { font-size: 15px; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; vertical-align: middle; }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #0d1117; --card: #161b22; --fg: #e6edf3; --muted: #9198a1; --line: #2a313b; --soft: #1f252e;
+      --accent: #2f81f7; --accent-hover: #4493f8; --green: #238636; --green-hover: #2ea043;
+      --step: #0c2d6b; --step-fg: #a5d6ff; --warn: #d29922; --warn-bg: #2b230f;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 4px 14px rgba(0, 0, 0, .25);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--page); color: var(--fg); margin: 0; padding: 40px 16px 32px;
+         font: 16.5px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 680px; margin: 0 auto; }
+  a { color: var(--accent); }
+  .muted { color: var(--muted); }
+
+  /* Header */
+  .brand { text-align: center; margin-bottom: 28px; }
+  .brand svg { width: 72px; height: 72px; display: block; margin: 0 auto 10px; }
+  h1 { margin: 0; font-size: 32px; letter-spacing: -.01em; }
+  .version { font-size: 14px; font-weight: 600; color: var(--muted); background: var(--card); border: 1px solid var(--line);
+             border-radius: 999px; padding: 2px 10px; vertical-align: middle; }
+  .brand p { max-width: 520px; margin: 10px auto 0; }
+
+  /* Cards and step numbers */
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 6px 26px 20px;
+          margin-top: 18px; box-shadow: var(--shadow); }
+  h2 { display: flex; align-items: center; gap: 12px; font-size: 19px; margin: 20px 0 10px; }
+  .step { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+          background: var(--step); color: var(--step-fg); font-size: 15px; font-weight: 700; }
+  .icon { flex: none; width: 30px; text-align: center; font-size: 20px; }
+  ol { padding-left: 22px; margin: 8px 0 14px; }
+  li { margin: 6px 0; }
+  li::marker { color: var(--muted); font-weight: 600; }
+
+  /* Buttons */
+  .drag, .practice-btn { display: block; width: fit-content; margin: 18px auto; padding: 12px 24px; border-radius: 10px;
+          color: #fff; font-weight: 650; font-size: 17px; text-decoration: none; box-shadow: var(--shadow);
+          transition: transform .12s ease, background-color .12s ease; }
+  .drag { background: var(--accent); cursor: grab; }
+  .drag:hover { background: var(--accent-hover); transform: translateY(-1px); }
+  .practice-btn { background: var(--green); margin-bottom: 6px; }
+  .practice-btn:hover { background: var(--green-hover); transform: translateY(-1px); }
+
+  /* Keys, code, the copy box */
+  kbd { display: inline-block; min-width: 1.6em; padding: 1px 7px; font: 600 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+        text-align: center; background: var(--card); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; }
+  code { padding: 1px 6px; font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--soft); border-radius: 6px; }
+  details { margin-top: 6px; }
+  summary { cursor: pointer; color: var(--muted); }
+  summary:hover { color: var(--fg); }
+  textarea { width: 100%; height: 70px; padding: 8px; font: 12px ui-monospace, monospace; color: var(--fg); background: var(--soft);
+             border: 1px solid var(--line); border-radius: 8px; resize: vertical; }
+
+  /* Privacy card and footer */
+  .warn { background: var(--warn-bg); border-left: 4px solid var(--warn); }
+  footer { margin-top: 28px; text-align: center; font-size: 14px; }
 </style>
 </head>
 <body>
@@ -49,7 +81,7 @@
   </div>
 
   <div class="card">
-    <h2>1. Add the bookmark</h2>
+    <h2><span class="step">1</span> Add the bookmark</h2>
     <p>Show your bookmarks bar (in Edge, the <i>favorites bar</i>): press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> on Windows, or <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> on Mac. Then <b>drag this button onto it</b>:</p>
     <a class="drag" href="%BOOKMARKLET%" onclick="alert('Drag this button to your bookmarks bar instead of clicking it.'); return false;">😉✍️ Autofill</a>
     <p class="muted">Bookmarks can't have their own picture, so the 😉✍️ in its name stands in for the logo. You can rename it to anything you like.</p>
@@ -60,15 +92,8 @@
     </details>
   </div>
 
-  <div class="card practice">
-    <h2>2. 🧪 Try it on the practice form</h2>
-    <p><b>New to this? Start here.</b> The practice form is a made-up visit form with lots of dropdowns, like the real thing.
-      Nothing you type there goes anywhere, so you can save templates, fill, undo and try every button safely.</p>
-    <a class="practice-btn" href="practice-form.html">🧪 Open the practice form →</a>
-  </div>
-
   <div class="card">
-    <h2>3. Use it on your form</h2>
+    <h2><span class="step">2</span> Use it on your form</h2>
     <ol>
       <li>Open your form and fill it out by hand once, <b>using only the answers that are the same for everyone</b>. Leave names, record numbers and other personal details blank.</li>
       <li>Click the <b>😉✍️ Autofill</b> bookmark. A small panel opens in the top-right corner.</li>
@@ -81,20 +106,32 @@
       Type <code>{{today}}</code>, <code>{{today+7}}</code> or <code>{{time}}</code> as a value to insert the current date or time.</p>
   </div>
 
+  <div class="card practice">
+    <h2><span class="step">3</span> Optional: try it on the practice form</h2>
+    <p>Want to try it somewhere safe first? The practice form is a made-up visit form with lots of dropdowns.
+      Nothing you type there goes anywhere, so you can save templates, fill, undo and try every button.</p>
+    <a class="practice-btn" href="practice-form.html">🧪 Open the practice form →</a>
+  </div>
+
   <div class="card">
-    <h2>Updating</h2>
+    <h2><span class="icon">🔄</span> Updating</h2>
     <p>This page has <b>version %VERSION%</b>. The version you have is shown at the bottom-right of the Page Autofill panel.</p>
     <p>If yours is older, drag the button above onto your bookmarks bar again, then delete the old bookmark (right-click it → <b>Delete</b>).
       <b>Your saved templates are kept.</b></p>
   </div>
 
   <div class="card warn">
-    <h2>Keep private information out</h2>
+    <h2><span class="icon">🔒</span> Keep private information out</h2>
     <p><b>Never save patient information, personal details, ID numbers, payment details or passwords in a template.</b>
       Templates are stored unencrypted in this browser, and anyone who uses this browser profile can see them.
       If you work with health records, privacy rules such as HIPAA still apply. Check that your workplace allows tools like this.</p>
     <p class="muted">Always check a form before you submit it. This tool is provided as-is, with no warranty: use it at your own risk.</p>
   </div>
+
+  <footer class="muted">
+    Page Autofill is free and open source under the MIT License.
+    <a href="https://github.com/parksthecoder/page-autofill">Source code and help on GitHub</a>
+  </footer>
 </main>
 </body>
 </html>

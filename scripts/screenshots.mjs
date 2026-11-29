@@ -140,12 +140,9 @@ async function fillByHand() {
 }
 
 /* ---------------------------------------------------------- 1. install */
-await page.setViewportSize({ width: 1000, height: 1060 });
+await page.setViewportSize({ width: 1000, height: 760 });
 await page.goto(`${base}/install.html`);
-await annotate([
-  { at: page.locator('a.drag'), text: 'Drag this button onto your bookmarks bar', side: 'right' },
-  { at: page.locator('a.practice-btn'), text: 'New? Practise here first', side: 'right' },
-]);
+await annotate([{ at: page.locator('a.drag'), text: 'Drag this button onto your bookmarks bar', side: 'right' }]);
 await shot('01-install-page');
 
 /* ------------------------------------------------- 2. practice by hand */

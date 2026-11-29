@@ -33,8 +33,9 @@ It works on most web forms. See [Limitations](docs/LIMITATIONS.md) for the few k
 1. **Open the install page** in Chrome or Edge: 👉 **[parksthecoder.github.io/page-autofill](https://parksthecoder.github.io/page-autofill/)**
 2. **Show your bookmarks bar** (in Edge, the *favorites bar*): `Ctrl`+`Shift`+`B` on Windows, or `⌘`+`Shift`+`B` on Mac.
 3. **Drag the 😉✍️ Autofill button** onto the bookmarks bar. Drag it, don't click it.
-4. **🧪 Try it on the [practice form](https://parksthecoder.github.io/page-autofill/practice-form.html) first.** It's a made-up visit form that sends nothing anywhere, so you can try every button safely.
-5. **Use it.** On your form, click **😉✍️ Autofill** → **+ Save page as template** → untick personal details → **Save**. Next time, click **😉✍️ Autofill** → **Fill**.
+4. **Use it.** On your form, click **😉✍️ Autofill** → **+ Save page as template** → untick personal details → **Save**. Next time, click **😉✍️ Autofill** → **Fill**.
+
+**Optional:** 🧪 try it first on the [practice form](https://parksthecoder.github.io/page-autofill/practice-form.html), a made-up visit form that sends nothing anywhere.
 
 **Updating** is just as quick: when a new version comes out, open the install page again, drag the button onto the bar, and delete the old bookmark (right-click it → **Delete**). Your saved templates are kept.
 
@@ -47,7 +48,7 @@ Use this instead of the Quick start if you'd rather keep your own copy, for exam
 1. **Download.** On this page, click the green **Code** button, then **Download ZIP**.
 2. **Unzip it.** On Windows, right-click the ZIP file → **Extract All…** → **Extract**. On Mac, double-click it.
 3. **Open `dist/install.html`** from the unzipped folder in Chrome or Edge, and drag the **😉✍️ Autofill** button onto your bookmarks bar.
-4. **🧪 Try it on `dist/practice-form.html` first**, then use it as in step 5 of the Quick start.
+4. **Use it** as in step 4 of the Quick start. To practise first, 🧪 open `dist/practice-form.html`.
 
 ### Bookmarklet or extension?
 
