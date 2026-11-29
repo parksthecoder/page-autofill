@@ -18,6 +18,7 @@ Some web forms ask the same questions every time, with dozens of dropdowns and c
 - **One-click fill** of text boxes, dropdowns, checkboxes, radio buttons and dates.
 - **Several templates per page**, such as "Routine" and "Follow-up".
 - **Undo**, if you picked the wrong one.
+- **Shift templates.** If the form shows a start time, such as 7:00 am or 3:00 pm, it picks that shift's template for you.
 - **Safe on shared forms.** By default it fills only the fields nobody has answered yet, and leaves colleagues' answers alone. You can switch a template to overwrite instead.
 - **Safe by default.** It never guesses: anything it can't match exactly is skipped and listed. Fields you untick are never saved.
 - **Private.** No server, no account, no tracking. It doesn't use the internet at all.
@@ -54,7 +55,7 @@ Use this instead of the Quick start if you'd rather keep your own copy, for exam
 
 | | Bookmarklet (recommended) | Extension (optional) |
 |---|---|---|
-| Install | Drag a button onto your bookmarks bar | Developer mode → **Load unpacked** ([steps](docs/GUIDE.md#13-optional-the-browser-extension)) |
+| Install | Drag a button onto your bookmarks bar | Developer mode → **Load unpacked** ([steps](docs/GUIDE.md#14-optional-the-browser-extension)) |
 | Can a work computer block it? | Rarely. It's a bookmark. | Often, if the browser is managed by IT |
 | Keyboard shortcuts | None | Open: `Alt`+`Shift`+`A` (Mac: `⌥`+`Shift`+`A`)<br>Fill: `Alt`+`Shift`+`F` (Mac: `⌥`+`Shift`+`F`) |
 | Where templates are saved | The website's own browser storage | The extension's storage, which survives clearing site data |
@@ -68,6 +69,7 @@ Use this instead of the Quick start if you'd rather keep your own copy, for exam
 - **Fields with no label.** A field with no id, name or label can only be found by its position on the page. If the page has more or fewer fields of that kind than when you saved, those fields are skipped and listed rather than risk filling the wrong one.
 - **Update from page.** Takes every field's current value from the page and shows it for review. Ticked fields stay ticked and unticked fields stay unticked. New fields start ticked if they have a value. Nothing changes until you click **Save**.
 - **Shared forms.** **Keep existing answers** is on by default: a template fills only fields nobody has answered yet, and leaves answers already on the page alone. A dropdown on "Please select" (or similar) counts as unanswered, and checkboxes are only ever ticked, never unticked. To overwrite instead, untick the box for that template; the choice is saved with it, and a warning stays under the box while overwrite is on. Reload the page just before filling, so you see colleagues' latest answers. [More in the guide](docs/GUIDE.md#10-shared-forms-keep-other-peoples-answers).
+- **Shift templates.** On a form that shows the shift's start time (for example a Begin Time of 07:00 am), save one template per shift. Each is tagged with its shift, and the panel picks the matching one automatically. It never guesses: an unknown shift or an empty start time picks nothing. [More in the guide](docs/GUIDE.md#11-shift-templates-a-different-fill-for-each-shift).
 - **Back up** with **Export** now and then. With the bookmarklet, clearing a site's cookies and data also clears its templates. **Import** restores them.
 - **Bookmarklet and extension keep separate templates.** Use **Export** and **Import** to move them across.
 
@@ -92,6 +94,7 @@ What's fine to save: standard dropdown choices, checkboxes that are always the s
 
 - **Ticked fields are saved exactly as they are.** Unticked fields keep no value: only how to find the field again, such as its label, is stored. Templates saved by older versions of this tool are cleaned of unticked values the next time you open the panel. But a ticked field with a patient's name in it *will* be saved, so read the list before you click **Save**. Fields that have a value start ticked. The safest habit is to **save templates from a blank form or one filled with made-up test data**.
 - **Check new fields after Update from page.** Fields that weren't in the template before start ticked if they have a value. Look through the list before you click **Save**.
+- **Unused templates delete themselves after 30 days.** Filling, saving or importing a template counts as using it. With the bookmarklet, expired templates are deleted the next time Page Autofill is opened on that website, before anything is filled; the extension also sweeps them out in the background. Export files are not affected, so delete old backups yourself.
 - **Saved templates are not encrypted.** The bookmarklet stores them in that website's browser storage, and the extension stores them in the browser's extension storage. Both are plain files on the computer. Anyone who can use your browser profile can see them.
 - **With the bookmarklet, the website can read your templates.** They're kept in the website's own storage, so that website's scripts can see them. The extension keeps them separate.
 - **Export files are plain text.** Treat them as sensitive. Don't email them, upload them to shared drives or chat apps, or leave them in Downloads on a shared computer.

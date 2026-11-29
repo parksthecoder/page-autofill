@@ -17,7 +17,8 @@
   "permissions": [
     "activeTab",
     "scripting",
-    "storage"
+    "storage",
+    "alarms"
   ],
   "commands": {
     "_execute_action": {

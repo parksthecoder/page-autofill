@@ -1,21 +1,11 @@
 /** Snapshotting the fields on the page into a template, and what is kept when it's saved. */
-import { allDocs, clean, fillables, labelOf, tagOf, typeOf, type Fillable } from './dom';
+import { allDocs, clean, fillables, isVisibleOrWrapped, labelOf, tagOf, typeOf, type Fillable } from './dom';
 import type { FieldEntry, FieldLocator } from '../types';
 
 /* -------------------------------------------------------------------- capture */
 
 // Framework-generated ids (":r3:", "mui-12345", "j_id0:j_id12"…) change between page loads.
-const looksGenerated = (id: string) => /\d{4,}|^:|[0-9a-f]{8}-[0-9a-f]{4}|^(mui|react|ember|ext-gen|j_id)/i.test(id);
-
-function isVisible(el: Element): boolean {
-  return (el as HTMLElement).getClientRects().length > 0;
-}
-
-/** A native <select> hidden behind a custom widget (Chosen, Select2…) still drives that widget. */
-function isVisibleOrWrapped(el: Fillable): boolean {
-  if (isVisible(el)) return true;
-  return tagOf(el) === 'select' && !!el.nextElementSibling && isVisible(el.nextElementSibling);
-}
+export const looksGenerated = (id: string) => /\d{4,}|^:|[0-9a-f]{8}-[0-9a-f]{4}|^(mui|react|ember|ext-gen|j_id)/i.test(id);
 
 function readValue(el: Fillable): { value: string; text?: string } {
   if (typeOf(el) === 'checkbox') return { value: String((el as HTMLInputElement).checked) };

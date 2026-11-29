@@ -28,7 +28,9 @@ await context.addInitScript(() => {
   window.setTimeout = (fn, ms, ...args) => real(fn, ms === 1600 ? 10 * 60 * 1000 : ms, ...args);
 });
 const page = await context.newPage();
-page.on('dialog', (d) => (d.type() === 'prompt' ? d.accept('Routine visit') : d.accept()));
+// Prompts get `promptName`, or the suggested name when it's null.
+let promptName = 'Routine visit';
+page.on('dialog', (d) => (d.type() === 'prompt' ? d.accept(promptName ?? d.defaultValue()) : d.accept()));
 
 const panel = () => page.locator('#__page_autofill_host__ .panel');
 const btn = (name) => page.locator('#__page_autofill_host__').getByRole('button', { name, exact: true });
@@ -197,7 +199,7 @@ await annotate(
     { at: btn('Undo fill'), text: 'Wrong template? Undo puts everything back.' },
   ],
   page,
-  { x: 905, y: 352, width: 355 },
+  { x: 905, y: 392, width: 355 },
 );
 await shot('06-fill');
 
@@ -274,13 +276,13 @@ await btn('Fill').click();
 await page.locator('#__page_autofill_host__ .status', { hasText: 'Filled' }).waitFor();
 await annotate(
   [
-    { at: page.locator('#__page_autofill_host__ label.keep'), text: 'On by default. Untick it for a template to overwrite answers instead.' },
+    { at: page.locator('#__page_autofill_host__ label.keep'), text: 'On by default. Untick it for a template to overwrite answers instead.', badge: 'left' },
     { at: page.locator('#visit-type'), text: "A colleague's answer: kept, outlined in amber" },
     { at: page.locator('#region'), text: 'Unanswered: filled from your template, outlined in green' },
     { at: page.locator('#__page_autofill_host__ .status'), text: 'How many answers were kept' },
   ],
   page,
-  { x: 905, y: 420, width: 355 },
+  { x: 905, y: 400, width: 355 },
 );
 await shot('11-keep-existing');
 await clearFlash();
@@ -305,6 +307,7 @@ await runBookmarklet();
 await btn('Fill').waitFor();
 await annotate(
   [
+    { at: page.locator('#__page_autofill_host__ .last-used'), text: 'When it was last used. Unused for 30 days, it deletes itself.', badge: 'left' },
     { at: btn('Delete'), text: 'Delete the chosen template (asks first)', badge: 'right' },
     { at: btn('Export'), text: 'Back up all templates on this site to a file. Keep it private.' },
     { at: btn('Import'), text: 'Restore templates from a backup file' },
@@ -312,20 +315,62 @@ await annotate(
   page,
   { x: 540, y: 90, width: 330 },
 );
-await shot('13-backup-and-delete', await panelClip(24, 360));
+await shot('15-backup-and-delete', await panelClip(24, 360));
 
 /* -------------------------------------------------------- 12. minimize */
 await page.locator('#__page_autofill_host__').getByRole('button', { name: 'Minimize' }).click();
 await annotate([{ at: panel(), text: 'Minimized. Click ▢ to expand it, or drag the title bar to move it.', side: 'below' }]);
-await shot('14-minimized', { x: 760, y: 0, width: 520, height: 150 });
+await shot('16-minimized', { x: 760, y: 0, width: 520, height: 150 });
 
 /* ------------------------------------------------------- 13. dark mode */
 await page.emulateMedia({ colorScheme: 'dark' });
 await page.locator('#__page_autofill_host__').getByRole('button', { name: 'Expand' }).click();
 await btn('Fill').click();
 await page.locator('#__page_autofill_host__ .status', { hasText: 'Filled' }).waitFor();
-await shot('15-dark-mode', await panelClip(16));
+await shot('17-dark-mode', await panelClip(16));
 await page.emulateMedia({ colorScheme: 'light' });
+
+/* ---------------------------------------------- 13–14. shift templates */
+// Taken last, so the earlier shots show a page without shift templates.
+promptName = null; // accept the suggested names, e.g. "7:00 am shift"
+for (const [begin, end, visit, provider] of [
+  ['03:00 pm', '11:00 pm', 'follow-up', 'p3'],
+  ['07:00 am', '03:00 pm', 'routine', 'p2'],
+]) {
+  await page.goto(`${base}/practice-form.html`);
+  await page.fill('#begin-time', begin);
+  await page.fill('#end-time', end);
+  await page.selectOption('#visit-type', visit);
+  await page.selectOption('#provider', provider);
+  await runBookmarklet();
+  await btn('+ Save page as template').click();
+  await btn('Save').click();
+  await page.locator('#__page_autofill_host__ .status', { hasText: 'Saved' }).waitFor();
+}
+await page.goto(`${base}/practice-form.html`);
+await page.fill('#begin-time', '07:00 am');
+await runBookmarklet();
+await page.locator('#__page_autofill_host__ .shift-line').waitFor();
+await annotate(
+  [
+    { at: page.locator('#begin-time'), text: "The page's first time: when this shift starts" },
+    { at: page.locator('#__page_autofill_host__ .shift-line'), text: 'Page Autofill reads it…' },
+    { at: page.locator('#__page_autofill_host__ select.grow'), text: '…and picks that shift\'s template for you' },
+  ],
+  page,
+  { x: 905, y: 340, width: 355 },
+);
+await shot('13-shift-templates');
+
+await btn('Edit').click();
+await page.locator('#__page_autofill_host__ #pa-shift').waitFor();
+await annotate(
+  [{ at: page.locator('#__page_autofill_host__ #pa-shift'), text: 'The shift this template is for. Change it, or leave it blank for any shift.' }],
+  page,
+  { x: 536, y: 90, width: 320 },
+);
+await shot('14-shift-start', await panelClip(24, 360));
+await btn('Cancel').click();
 await browser.close();
 
 /* ------------------------------------------------- 14–15. the extension */
@@ -352,16 +397,16 @@ await annotate(
   extPage,
   { x: 24, y: 330, width: 400 },
 );
-await extPage.screenshot({ path: `${OUT}/16-extension-installed.png` });
-console.log(`${OUT}/16-extension-installed.png`);
+await extPage.screenshot({ path: `${OUT}/18-extension-installed.png` });
+console.log(`${OUT}/18-extension-installed.png`);
 
 await extPage.goto('chrome://extensions/shortcuts');
 await extPage.getByText('Fill this page with its most recently used template').waitFor();
 await extPage.evaluate(() => document.activeElement?.blur());
 await extPage.mouse.click(5, 300);
 await extPage.waitForTimeout(400);
-await extPage.screenshot({ path: `${OUT}/17-extension-shortcuts.png`, clip: { x: 0, y: 0, width: 1100, height: 330 } });
-console.log(`${OUT}/17-extension-shortcuts.png`);
+await extPage.screenshot({ path: `${OUT}/19-extension-shortcuts.png`, clip: { x: 0, y: 0, width: 1100, height: 330 } });
+console.log(`${OUT}/19-extension-shortcuts.png`);
 await ext.close();
 rmSync(temp, { recursive: true, force: true });
 server.close();

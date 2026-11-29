@@ -15,6 +15,8 @@ const files = {
   '/frame.html': 'test/frame.html',
   '/react.html': 'test/react.html',
   '/react-form.js': 'test/.build/react-form.js',
+  '/shift.html': 'test/shift.html',
+  '/shift.js': 'test/shift.js',
 };
 const server = createServer((req, res) => {
   // /record/<anything>/demo.html → demo.html, so we can check templates follow the page across record IDs
@@ -38,7 +40,15 @@ const browser = await chromium.launch();
 const page = await browser.newPage();
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
-page.on('dialog', (d) => (d.type() === 'prompt' ? d.accept('Routine visit') : d.accept()));
+// Dialogs: prompts get `promptAnswer` (null = accept the suggested name); confirms get `confirmAnswer`.
+let promptAnswer = 'Routine visit';
+let confirmAnswer = true;
+const dialogs = [];
+page.on('dialog', (d) => {
+  dialogs.push({ type: d.type(), message: d.message(), suggested: d.defaultValue() });
+  if (d.type() === 'prompt') return d.accept(promptAnswer ?? d.defaultValue());
+  return d.type() === 'confirm' && !confirmAnswer ? d.dismiss() : d.accept();
+});
 
 const runBookmarklet = () => page.evaluate(code);
 const panel = () => page.locator('#__page_autofill_host__');
@@ -306,6 +316,172 @@ assert.equal(await overwriteWarning().count(), 1, 'warning still shown after reo
 await panel().getByLabel('Keep existing answers').check();
 assert.equal(await overwriteWarning().count(), 0, 'warning goes away when answers are kept again');
 console.log('✓ overwrite: unticking the box replaces existing answers, and the choice is remembered');
+
+/* ---------- Unused templates delete themselves after 30 days ---------- */
+const DAY = 24 * 60 * 60 * 1000;
+const testStart = Date.now();
+await page.goto(`${base}/record/7007/demo.html`);
+// Add copies of the routine template, last used 31 days ago and 28.5 days ago.
+await page.evaluate((DAY) => {
+  const all = JSON.parse(localStorage.getItem('__page_autofill_v1__'));
+  const base = all.find((t) => t.name === 'Routine visit');
+  all.push(
+    { ...base, id: 'old-one', name: 'Old template', lastUsed: Date.now() - 31 * DAY },
+    { ...base, id: 'nearly', name: 'Nearly expired', lastUsed: Date.now() - 28.5 * DAY },
+    { ...base, id: 'no-date', name: 'No date', lastUsed: 0 },
+  );
+  localStorage.setItem('__page_autofill_v1__', JSON.stringify(all));
+}, DAY);
+await runBookmarklet();
+await panel().locator('.status', { hasText: 'Deleted 1 template not used for 30 days' }).waitFor();
+assert.match(await status(), /“Old template”/, 'says which template was deleted');
+const afterSweep = JSON.parse(await stored());
+assert.ok(!afterSweep.some((t) => t.id === 'old-one'), 'expired template deleted from storage');
+assert.ok(afterSweep.some((t) => t.id === 'nearly'), 'template used within 30 days kept');
+assert.ok(afterSweep.find((t) => t.id === 'no-date').lastUsed >= testStart, 'a template with no date starts counting from now, not deleted');
+
+// The panel shows when it was last used, and warns when deletion is close.
+await panel().locator('select.grow').selectOption({ label: 'Nearly expired' });
+assert.match(await panel().locator('.last-used').textContent(), /^Last used .+\. Deletes itself in 1 day unless used\.$/);
+assert.equal(await panel().locator('.last-used.soon').count(), 1, 'shown as a warning when close');
+// Filling counts as using it: the clock starts again.
+await btn('Fill').click();
+await panel().locator('.status', { hasText: 'Filled' }).waitFor();
+assert.ok(JSON.parse(await stored()).find((t) => t.id === 'nearly').lastUsed >= testStart, 'fill updated last used');
+assert.match(await panel().locator('.last-used').textContent(), /Deletes itself if not used by /);
+assert.equal(await panel().locator('.last-used.soon').count(), 0);
+
+// Restoring an old backup counts as using it, so it isn't deleted on arrival.
+const oldBackup = { templates: [{ ...afterSweep.find((t) => t.id === 'nearly'), id: 'from-backup', name: 'From old backup', lastUsed: Date.now() - 90 * DAY }] };
+const [restoreChooser] = await Promise.all([page.waitForEvent('filechooser'), panel().getByRole('button', { name: 'Import' }).click()]);
+await restoreChooser.setFiles({ name: 'old-backup.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(oldBackup)) });
+await panel().locator('.status', { hasText: 'Imported 1 template' }).waitFor();
+await page.reload();
+await runBookmarklet();
+const restored = JSON.parse(await stored()).find((t) => t.id === 'from-backup');
+assert.ok(restored && restored.lastUsed >= testStart, 'imported backup kept, with last used set to now');
+// Tidy up so the later tests start from the same templates as before.
+await page.evaluate(() => {
+  const all = JSON.parse(localStorage.getItem('__page_autofill_v1__'));
+  localStorage.setItem('__page_autofill_v1__', JSON.stringify(all.filter((t) => !['nearly', 'no-date', 'from-backup'].includes(t.id))));
+});
+console.log('✓ unused templates delete themselves after 30 days; filling, saving and importing count as use');
+
+/* ---------- Shift templates: the first time on the page picks the template ---------- */
+promptAnswer = null; // accept the suggested names, e.g. "7:00 am shift"
+const shiftPage = (begin, extra = '') => page.goto(`${base}/shift.html?begin=${encodeURIComponent(begin)}&end=03:00%20pm${extra}`);
+const shiftForm = () => page.evaluate(() => ({ activity: document.querySelector('#activity').value, staffing: document.querySelector('#staffing').value }));
+const selectedName = () => panel().locator('select.grow').evaluate((s) => s.selectedOptions[0]?.text ?? '');
+const saveShiftTemplate = async (begin, activity, staffing) => {
+  await shiftPage(begin);
+  await page.selectOption('#activity', activity);
+  await page.selectOption('#staffing', staffing);
+  await runBookmarklet();
+  await btn('+ Save page as template').click();
+  await panel().locator('#pa-shift').waitFor();
+  const shiftBox = await panel().locator('#pa-shift').inputValue();
+  await btn('Save').click();
+  await panel().locator('.status', { hasText: 'Saved' }).waitFor();
+  return { suggested: dialogs.at(-1).suggested, shiftBox };
+};
+
+// Save a template for each of three shifts.
+let saved = await saveShiftTemplate('07:00 am', 'a', 'x');
+assert.equal(saved.suggested, '7:00 am shift', 'new template named after the shift');
+assert.equal(saved.shiftBox, '7:00 am', 'shift start filled in from the page');
+saved = await saveShiftTemplate('03:00 pm', 'b', 'y');
+assert.equal(saved.suggested, '3:00 pm shift');
+saved = await saveShiftTemplate('12:00 am', 'c', 'z');
+assert.equal(saved.suggested, '12:00 am shift', 'midnight is 12:00 am');
+assert.match(await stored(), /"shift":420/, 'stored as minutes after midnight');
+console.log('✓ shift templates: saving tags each template with the page\'s shift start');
+
+// Each shift's page picks its own template, however the time is written.
+for (const [begin, name, extra] of [
+  ['07:00 am', '7:00 am shift', ''],
+  ['7:00 AM', '7:00 am shift', ''],
+  ['7am', '7:00 am shift', ''],
+  ['3:00 PM', '3:00 pm shift', ''],
+  ['15:00', '3:00 pm shift', ''],
+  ['15:00', '3:00 pm shift', '&type=time'],
+  ['07:00 am', '7:00 am shift', '&readonly=1'],
+  ['00:00', '12:00 am shift', ''],
+]) {
+  await shiftPage(begin, extra);
+  await runBookmarklet();
+  await panel().locator('.shift-line').waitFor();
+  assert.equal(await selectedName(), name, `${begin}${extra} picks ${name}`);
+  assert.match(await status(), new RegExp(`picked “${name}”`));
+  assert.match(await panel().locator('.shift-line').textContent(), /\(Begin Time\)/, 'says which field was read');
+}
+await shiftPage('3:00 pm');
+await runBookmarklet();
+await btn('Fill').click();
+await panel().locator('.status', { hasText: 'Filled' }).waitFor();
+assert.deepEqual(await shiftForm(), { activity: 'b', staffing: 'y' }, 'the 3:00 pm template filled the 3:00 pm page');
+console.log('✓ shift templates: each page picks its shift\'s template (12- and 24-hour, text and time fields)');
+
+// A shift with no template yet, or no start time at all: nothing is picked, and it says why.
+await shiftPage('11:00 pm');
+await runBookmarklet();
+await panel().locator('.status', { hasText: 'No template for the 11:00 pm shift yet' }).waitFor();
+assert.equal(await panel().locator('select.grow').inputValue(), '', 'nothing picked for an unknown shift');
+// Begin Time empty while End Time shows 3:00 pm: the end time is never used as the shift start.
+await shiftPage('');
+await runBookmarklet();
+await panel().locator('.status', { hasText: 'No shift start time on this page yet' }).waitFor();
+assert.equal(await panel().locator('select.grow').inputValue(), '');
+assert.equal(await panel().locator('.shift-line').count(), 0);
+console.log('✓ shift templates: unknown shift or no start time picks nothing');
+
+// Changing the start time with the panel open switches templates.
+await page.fill('#begin', '07:00 am');
+await page.locator('#begin').dispatchEvent('change');
+await panel().locator('.status', { hasText: 'picked “7:00 am shift”' }).waitFor();
+await page.fill('#begin', '03:00 pm');
+await page.locator('#begin').dispatchEvent('change');
+await panel().locator('.status', { hasText: 'picked “3:00 pm shift”' }).waitFor();
+console.log('✓ shift templates: changing the start time switches the template');
+
+// Filling another shift's template asks first; saying no fills nothing.
+await panel().locator('select.grow').selectOption({ label: '7:00 am shift' });
+confirmAnswer = false;
+await btn('Fill').click();
+await panel().locator('.status', { hasText: 'Not filled.' }).waitFor();
+assert.match(dialogs.at(-1).message, /is for the 7:00 am shift, but this page's shift starts at 3:00 pm/);
+assert.deepEqual(await shiftForm(), { activity: '', staffing: '' }, 'nothing filled after saying no');
+confirmAnswer = true;
+console.log('✓ shift templates: another shift\'s template asks before filling');
+
+// The extension's fill shortcut uses the same rule. It loads the script with a "fill" instruction.
+const fillShortcut = async () => {
+  await page.evaluate(() => (window.__pageAutofillCmd = 'fill'));
+  await runBookmarklet();
+};
+await shiftPage('12:00 am');
+await fillShortcut();
+await panel().locator('.status', { hasText: 'Filled' }).waitFor();
+assert.deepEqual(await shiftForm(), { activity: 'c', staffing: 'z' }, 'shortcut filled the midnight shift template');
+await shiftPage('11:00 pm');
+await fillShortcut();
+await panel().locator('.status', { hasText: 'No template for the 11:00 pm shift yet' }).waitFor();
+assert.deepEqual(await shiftForm(), { activity: '', staffing: '' }, 'shortcut never fills another shift');
+console.log('✓ shift templates: the fill shortcut picks the right shift, or fills nothing');
+
+// The Shift start box only accepts times (or blank, for any shift).
+await shiftPage('3:00 pm');
+await runBookmarklet();
+await btn('Edit').click();
+await panel().locator('#pa-shift').fill('lunchtime');
+await btn('Save').click();
+await panel().locator('.status', { hasText: "isn't a time" }).waitFor();
+await panel().locator('#pa-shift').fill('11pm');
+await btn('Save').click();
+await panel().locator('.status', { hasText: 'Saved' }).waitFor();
+assert.match(await stored(), /"shift":1380/, '"11pm" saved as 11:00 pm');
+assert.ok(JSON.parse(await stored()).find((t) => t.shift === 1380).lastUsed >= testStart, 'saving counts as using it');
+promptAnswer = 'Routine visit';
+console.log('✓ shift templates: Shift start can be edited, and only takes times');
 
 /* ---------- React controlled inputs ---------- */
 await page.goto(`${base}/react.html`);

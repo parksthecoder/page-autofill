@@ -13,6 +13,14 @@ export const typeOf = (el: Fillable) => (tagOf(el) === 'input' ? (el as HTMLInpu
 
 export const clean = (s?: string | null) => (s ?? '').replace(/\s+/g, ' ').trim().slice(0, 80);
 
+export const isVisible = (el: Element) => (el as HTMLElement).getClientRects().length > 0;
+
+/** A native <select> hidden behind a custom widget (Chosen, Select2…) still drives that widget. */
+export function isVisibleOrWrapped(el: Fillable): boolean {
+  if (isVisible(el)) return true;
+  return tagOf(el) === 'select' && !!el.nextElementSibling && isVisible(el.nextElementSibling);
+}
+
 /* ------------------------------------------------------------------ documents */
 
 interface DocRef {

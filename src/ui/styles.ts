@@ -21,6 +21,10 @@ export const CSS = /* css */ `
 .panel.min .head { border-bottom: 0; }
 .title { font-weight: 600; flex: 1; }
 .keep { cursor: pointer; user-select: none; }
+.shift-line { padding: 5px 8px; border-radius: 6px; background: var(--soft); border: 1px solid var(--line); }
+.edit-label { flex: none; width: 74px; }
+.last-used { color: var(--muted); }
+.last-used.soon { color: var(--warn); }
 .overwrite-warn { margin-top: -4px; padding: 6px 8px; border-radius: 6px; font-size: 12px; line-height: 1.35;
                   background: #fff8c5; color: #4d2d00; border: 1px solid #d4a72c; }
 @media (prefers-color-scheme: dark) {

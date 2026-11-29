@@ -21,13 +21,14 @@ This guide walks you through installing Page Autofill and every part of it, with
 8. [Update a template from the page](#8-update-a-template-from-the-page)
 9. [When a page has changed](#9-when-a-page-has-changed)
 10. [Shared forms: keep other people's answers](#10-shared-forms-keep-other-peoples-answers)
-11. [Back up, restore and delete](#11-back-up-restore-and-delete)
-12. [Move, minimize and dark mode](#12-move-minimize-and-dark-mode)
-13. [Optional: the browser extension](#13-optional-the-browser-extension)
-14. [Updating to a new version](#updating-to-a-new-version)
-15. [Keyboard shortcuts](#keyboard-shortcuts)
-16. [Troubleshooting](#troubleshooting)
-17. [Removing it](#removing-it)
+11. [Shift templates: a different fill for each shift](#11-shift-templates-a-different-fill-for-each-shift)
+12. [Back up, restore and delete](#12-back-up-restore-and-delete)
+13. [Move, minimize and dark mode](#13-move-minimize-and-dark-mode)
+14. [Optional: the browser extension](#14-optional-the-browser-extension)
+15. [Updating to a new version](#updating-to-a-new-version)
+16. [Keyboard shortcuts](#keyboard-shortcuts)
+17. [Troubleshooting](#troubleshooting)
+18. [Removing it](#removing-it)
 
 ---
 
@@ -190,10 +191,37 @@ After a fill:
 > [!IMPORTANT]
 > Page Autofill only sees the page **as it was when you opened it**. If a colleague saves their answers after you opened it, your copy doesn't show them, and submitting could overwrite their work whether you use autofill or not. **Reload the page just before filling**, and check the amber fields before you submit.
 
-## 11. Back up, restore and delete
+## 11. Shift templates: a different fill for each shift
 
-![The Delete, Export and Import buttons](images/13-backup-and-delete.png)
+Some forms are filled differently depending on the shift, for example 7:00 am, 3:00 pm, 11:00 pm and 12:00 am. If the form shows the shift's start time, such as a **Begin Time** box reading *07:00 am*, Page Autofill can pick the right template for you.
 
+**Set it up once per shift:**
+
+1. Open the form for one shift, so its start time shows (for example *07:00 am*), and fill it in by hand as usual.
+2. Click **+ Save page as template**. It's named after the shift, such as *7:00 am shift*, and tagged with that shift automatically. Click **Save**.
+3. Do the same for each of the other shifts.
+
+**From then on**, open the form, click **😉✍️ Autofill**, and the panel shows the shift start it found and picks that shift's template. Check it, then click **Fill**.
+
+![The panel reads the page's start time, 7:00 am, and picks the 7:00 am shift's template](images/13-shift-templates.png)
+
+- **Change the start time** with the panel open, and it switches to the matching template.
+- **Any way of writing the time works:** *07:00 am*, *7:00 AM*, *7am* and *07:00* are all the same shift, and *12:00 am* is midnight.
+- **Only the start time counts.** Page Autofill remembers which box holds it, so the end time is never used. Before a shift template exists, it uses the first time shown on the page.
+- **It never guesses.** If there's no template for the shift on the page yet, or the start time is empty, nothing is picked and the panel says why. If you choose another shift's template yourself, it asks before filling.
+- **The extension's fill shortcut** (`Alt`+`Shift`+`F`, or `⌥ Option`+`Shift`+`F` on Mac) follows the same rule.
+
+**Change a template's shift** in **Edit**, using the **Shift start** box. Type a time such as *3:00 pm* or *23:00*, or leave it blank to use the template for any shift.
+
+![The Shift start box in the edit view](images/14-shift-start.png)
+
+## 12. Back up, restore and delete
+
+![The Delete, Export and Import buttons](images/15-backup-and-delete.png)
+
+- **Unused templates delete themselves after 30 days.** Under the template's name, the panel shows when it was last used and the date it will delete itself if it isn't used again. Filling, saving and importing all count as using it. It turns amber when there are 3 days or fewer left. This keeps old data from lingering in a browser after you stop using a system:
+  - With the **bookmark**, templates are checked and expired ones deleted the next time you open Page Autofill on that website, before anything can be filled. The panel tells you what it deleted.
+  - With the **extension**, expired templates are also swept out automatically in the background, a few times a day, even if you never open the panel again.
 - **Delete** removes the chosen template. It asks first.
 - **Export** saves all your templates for this website to a file. It's worth doing now and then: with the bookmark, clearing your browser's cookies and site data also clears your templates.
 - **Import** restores templates from an exported file. Damaged files are refused safely.
@@ -201,19 +229,19 @@ After a fill:
 > [!WARNING]
 > Export files are plain text. Keep them private. Don't email them or put them on shared drives.
 
-## 12. Move, minimize and dark mode
+## 13. Move, minimize and dark mode
 
 - **Move the panel** by dragging its title bar.
 - **Minimize** it with **–**, and bring it back with **▢**.
 - **Close** it with **×**, or click the bookmark again.
 
-![The panel minimized to its title bar](images/14-minimized.png)
+![The panel minimized to its title bar](images/16-minimized.png)
 
 If your computer is set to dark mode, the panel follows it:
 
-![The panel in dark mode](images/15-dark-mode.png)
+![The panel in dark mode](images/17-dark-mode.png)
 
-## 13. Optional: the browser extension
+## 14. Optional: the browser extension
 
 The extension does the same job as the bookmark, plus:
 
@@ -234,7 +262,7 @@ Work computers often block extensions like this, so the bookmark is the main way
    - **Chrome:** click the puzzle-piece icon, then the pin next to Page Autofill.
    - **Edge:** click the Extensions icon, then the eye icon next to Page Autofill.
 
-![The Chrome extensions page with Developer mode on and Page Autofill installed](images/16-extension-installed.png)
+![The Chrome extensions page with Developer mode on and Page Autofill installed](images/18-extension-installed.png)
 
 Click the Page Autofill icon (the winking smiley with a pen) to open the panel. Everything else works exactly as in this guide.
 
@@ -265,12 +293,12 @@ These work with the extension. The bookmark has no shortcuts.
 
 To change the shortcuts, go to `chrome://extensions/shortcuts` in Chrome or `edge://extensions/shortcuts` in Edge. The Mac shows them as symbols (`⌥⇧A`):
 
-![The extension's keyboard shortcuts page](images/17-extension-shortcuts.png)
+![The extension's keyboard shortcuts page](images/19-extension-shortcuts.png)
 
 ## Troubleshooting
 
 **I clicked the bookmark and nothing happened.**
-A few websites block bookmarks like this one. Use the [extension](#13-optional-the-browser-extension) on those sites.
+A few websites block bookmarks like this one. Use the [extension](#14-optional-the-browser-extension) on those sites.
 
 **My templates have disappeared.**
 With the bookmark, templates are stored in that website's data in your browser, so clearing cookies and site data removes them. Restore them with **Import** from your last **Export**. Templates are also kept for each website separately, and for each browser and browser profile.

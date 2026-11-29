@@ -80,6 +80,23 @@ await trigger('toggle');
 assert.equal(await panel().count(), 0);
 console.log('✓ extension: clicking the icon again closes the panel');
 
+/* ---------- The background sweep deletes templates unused for 30 days ---------- */
+const swept = await worker.evaluate(async () => {
+  const DAY = 24 * 60 * 60 * 1000;
+  await chrome.storage.local.set({
+    '__page_autofill_v1__:https://example.test': [
+      { id: 'old', name: 'Old', lastUsed: Date.now() - 31 * DAY, fields: [] },
+      { id: 'recent', name: 'Recent', lastUsed: Date.now() - 2 * DAY, fields: [] },
+    ],
+  });
+  const removed = await purgeExpired();
+  const left = await chrome.storage.local.get('__page_autofill_v1__:https://example.test');
+  const alarm = await chrome.alarms.get('purge-expired');
+  return { removed, left: left['__page_autofill_v1__:https://example.test'].map((t) => t.id), alarm: alarm?.periodInMinutes };
+});
+assert.deepEqual(swept, { removed: 1, left: ['recent'], alarm: 360 });
+console.log('✓ extension: background sweep deletes templates unused for 30 days, every 6 hours');
+
 /* ---------- Pages Chrome protects get a red "!" badge instead of failing silently ---------- */
 await page.goto('chrome://version');
 const tabId = await trigger('toggle');

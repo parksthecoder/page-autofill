@@ -49,6 +49,11 @@ export function validTemplates(data: unknown): Template[] {
       created: time(t.created),
       lastUsed: time(t.lastUsed),
       ...(typeof t.keepExisting === 'boolean' ? { keepExisting: t.keepExisting } : {}),
+      ...(Number.isInteger(t.shift) && (t.shift as number) >= 0 && (t.shift as number) < 24 * 60 ? { shift: t.shift as number } : {}),
+      ...(() => {
+        const field = isObj(t.shiftField) ? validField({ loc: t.shiftField, value: '', enabled: true }) : null;
+        return field ? { shiftField: field.loc } : {};
+      })(),
     });
   }
   return out;

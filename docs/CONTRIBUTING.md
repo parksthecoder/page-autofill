@@ -47,6 +47,8 @@ src/                  TypeScript source, bundled by esbuild into dist/autofill.j
     locate.ts         Finds the live field for a saved one: by id, name, label, then position
     fill.ts           Fills fields so the page notices (React and Vue too), keeps existing answers, and undoes a fill
     page.ts           Turns the web address into a page key, ignoring record IDs
+    shift.ts          Reads the shift start time from the page, for shift templates
+    expiry.ts         When unused templates delete themselves (30 days)
     storage.ts        Saves templates, and validates anything read from storage or import files
   ui/                 The floating panel people see
     panel.ts          Buttons, edit view and messages (in a shadow DOM, so pages can't restyle it)

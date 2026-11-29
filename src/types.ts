@@ -36,6 +36,7 @@ export interface Template {
   page: string;
   fields: FieldEntry[];
   created: number;
+  /** When it was last filled, saved or imported. After 30 days without use it deletes itself (see core/expiry.ts). */
   lastUsed: number;
   /**
    * Only fill fields nobody has answered yet, and leave answers already on the page alone
@@ -44,6 +45,13 @@ export interface Template {
    * `false` means overwrite: fill every ticked field, replacing what's on the page.
    */
   keepExisting?: boolean;
+  /**
+   * The shift this template is for, as minutes after midnight (420 = 7:00 am). When a page's
+   * first time field shows this time, the panel picks this template. Missing means any shift.
+   */
+  shift?: number;
+  /** Which field holds the shift start (e.g. "Begin Time"), so only that field is read for it. */
+  shiftField?: FieldLocator;
 }
 
 export interface FillReport {

@@ -19,6 +19,8 @@ First public release.
 - Never fills a field it can't match safely, and explains every field it skipped.
 - Unticked fields' values are never saved. Nothing is saved until you click Save.
 - Edit, Update from page, Delete, Export and Import.
+- **Shift templates**: a template can be tagged with a shift start time. On a form that shows the shift's start (such as a Begin Time of 07:00 am), the panel reads it and picks that shift's template, switching if the time changes. Times can be written any common way (07:00 am, 7am, 15:00); only the remembered start-time field is read, never the end time; nothing is picked for an unknown shift; and filling another shift's template asks first.
+- **Unused templates delete themselves after 30 days**, to keep stored data safe. Filling, saving and importing count as use. The panel shows when each template was last used and when it will delete itself, warns when 3 days or fewer are left, and names anything it deletes. The extension also sweeps out expired templates in the background (new `alarms` permission).
 - Version number shown in the panel and on the install page, with update instructions.
 - The install page can be hosted on GitHub Pages, so people can install from a link. It's published automatically when a release is published, and only if every test passes.
 - Practice form, illustrated user guide, and end-to-end tests on Windows, Mac and Linux.
